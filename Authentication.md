@@ -1,0 +1,1 @@
+This section handles questions regarding the authentication in VoucherVault
