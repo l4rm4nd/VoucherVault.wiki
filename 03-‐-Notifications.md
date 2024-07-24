@@ -12,7 +12,12 @@ Now use the top right user profile section to access the `Notification Settings`
 
 Here you can configure one or multiple (comma-separated) Apprise URLs.
 
-You can use the `Test` button to test your defined Apprise URLs.
+You can use the `Test` button to test your defined Apprise URLs. If everything works as expected, hit the `Update` button.
+
+> [!WARNING]
+> The Apprise URLs are not displayed again afterwards to protect secrets.
+> 
+> You can click the `Test` button again to ensure notification are still working though.
 
 ## Adjust Expiry Check Interval
 
