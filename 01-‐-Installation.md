@@ -69,3 +69,14 @@ The following command can fix permission issues:
 ````bash
 sudo chown -R www-data:www-data ./volume-data/*
 ````
+
+# Reverse Proxy
+
+The container exposes an HTTP web application on TCP/8000. You can freely proxy to it. No specific setup required.
+
+If a reverse proxy is used, you must set:
+
+- `DOMAIN` to your FQDN
+- `SECURE_COOKIES` optionally to `True` to get HSTS header enabled as well as the `Secure` cookie flag
+
+Please check out the supported environment variables above for more information.
