@@ -25,6 +25,7 @@ python manage.py dumpdata auth.user > database/backup_db_table_users.json
 python manage.py dumpdata myapp.item > database/backup_db_table_items.json
 python manage.py dumpdata myapp.transaction > database/backup_db_table_transactions.json
 ````
+You will find the backup files within the Docker bind mount volume dir `./volume-data/database/`.
 
 ## Import data
 ````
