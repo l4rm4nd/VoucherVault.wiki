@@ -22,5 +22,11 @@ Here, we are utilizing Django-Celery-Beat + a Redis instance for periodic task e
 
 If you want to adjust the crontab interval, please head over to the admin area at `Periodic Tasks` > `Periodic Expiry Check` > `Crontab Schedule` > `Edit` and adjust to your liking. You must authenticate as superuser (default `admin` user).
 
-An item will trigger an expiry notification if the expiry date is within the number of days defined by the environment variable `EXPIRY_THRESHOLD_DAYS`. By default, this threshold is set to 30 days.
+## Adjust Expiry Threshold
+
+An item will trigger an expiry notification if the expiry date is within the number of days defined by the environment variable `EXPIRY_THRESHOLD_DAYS`. 
+
+By default, this threshold is set to 30 days.
+
+You can adjust the threshold by modifying the Docker container's environment variable `EXPIRY_THRESHOLD_DAYS`. Typically, by adjusting the `docker-compose.yml` file and restarting the container.
 
