@@ -38,7 +38,7 @@ python manage.py createsuperuser
 
 # Change User Passwords
 
-In user profile settings for regular users or Via the HTTP admin portal as superuser. Alternatively, using the CLI.
+In user profile settings for regular users or via the HTTP admin portal as superuser. Alternatively, using the CLI.
 
 https://docs.djangoproject.com/en/5.0/topics/auth/default/#changing-passwords
 
