@@ -60,3 +60,15 @@ The default location where the container's database data is mounted on your Dock
 Within this directory on your server, you will find the `db.sqlite3` file.
 
 This file holds all application data like user accounts, your vouchers/giftcards/coupons and so on.
+
+### Permissions
+
+The container runs as low-privileged `www-data` user. 
+
+Therefore, you have to ensure proper permissions for the persistent database bind mount volume.
+
+The following command can fix permission issues:
+
+````bash
+sudo chown -R www-data:www-data ./volume-data/*
+````
