@@ -1,10 +1,8 @@
-# Apprise
-
 VoucherVault makes use of [Apprise](https://github.com/caronc/apprise) push notifications.
 
 You can find a list of supported notification channels [here](https://github.com/caronc/apprise?tab=readme-ov-file#supported-notifications).
 
-## Enable Notifications
+# Enable Notifications
 
 Browse the VoucherVault web application and login.
 
@@ -19,7 +17,7 @@ You can use the `Test` button to test your defined Apprise URLs. If everything w
 > 
 > You can click the `Test` button again to ensure notification are still working though.
 
-## Disable Notifications
+# Disable Notifications
 
 Browse the VoucherVault web application and login.
 
@@ -29,7 +27,7 @@ Remove all previously configured Apprise URLs by clearing the input form.
 
 Then hit the button `Update`. Notifications are disabled now.
 
-## Adjust Expiry Check Interval
+# Adjust Expiry Check Interval
 
 The interval, how often items are checked against a potential expiry, is pre-defined (every Monday at 9AM) in the Django admin area. 
 
@@ -37,7 +35,7 @@ Here, we are utilizing Django-Celery-Beat + a Redis instance for periodic task e
 
 If you want to adjust the crontab interval, please head over to the admin area at `Periodic Tasks` > `Periodic Expiry Check` > `Crontab Schedule` > `Edit` and adjust to your liking. You must authenticate as superuser (default `admin` user).
 
-## Adjust Expiry Threshold
+# Adjust Expiry Threshold
 
 An item will trigger an expiry notification if the expiry date is within the number of days defined by the environment variable `EXPIRY_THRESHOLD_DAYS`. 
 
