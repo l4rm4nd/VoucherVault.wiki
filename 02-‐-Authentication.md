@@ -1,10 +1,14 @@
 VoucherVault is built using the Django framework. Therefore, you can use the official Django documentation to manage user accounts.
 
-In general, you can log into VoucherVault using your superuser `admin` account and create new users in the admin panel at `/admin`.
+In general, you can log into VoucherVault using your superuser `admin` account and manage or create new users in the admin panel at `/admin`.
+
+Alternatively, you can use Django's `manage.py` via the CLI by execing into the running container.
 
 # Default Login
 
-VoucherVault create an `admin` user automatically during first start. The corresponding password is auto-generated and displayed in the container logs once. Please ensure to note down this password, as it will not be shown again after container restarts.
+VoucherVault creates an `admin` user automatically during first start. The corresponding password is auto-generated and displayed in the container logs once. 
+
+Please ensure to note down this password, as it will not be shown again after container restarts.
 
 ````
 # inspect container logs to retrieve admin password
