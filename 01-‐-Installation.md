@@ -1,6 +1,3 @@
-# Docker Installation
-
-## External Docker Images on DockerHub
 VocherVault builds and releases Docker images automatically via a GitHub CI on DockerHub.
 
 Therefore, you can use the pre-build images without building locally yourself.
@@ -29,7 +26,7 @@ sudo chown -R www-data:www-data volume-dir/*
 docker compose -f docker/docker-compose.yml up
 ````
 
-# Environment Variables
+## Environment Variables
 
 The VoucherVault container takes various environment variables:
 
@@ -42,7 +39,7 @@ The VoucherVault container takes various environment variables:
 | `PORT`                   | Defines a custom port. Used to set `CSRF_TRUSTED_ORIGINS` in conjunction with the `DOMAIN` environment variable for the Django framework. Only necessary, if VoucherVault is operated on a different port than `8000`, `80` or `443`. | `8000`                     | Optional            |
 | `REDIS_HOST`             | Defines the Redis instance to use for Django-Celery-Beat task processing.                                       | `redis`                    | Optional            |
 
-# Docker Volumes
+## Docker Volumes
 
 VoucherVault makes use of Docker bind mount volumes.
 
@@ -50,7 +47,7 @@ The container's `docker-compose.yml` file declares a single volume mapping. It m
 
 This is necessary in order to persist data over container restarts.
 
-## Default Location
+### Default Location
 
 The default location where the container's database data is mounted on your Docker host server is:
 
@@ -60,39 +57,3 @@ The default location where the container's database data is mounted on your Dock
 Within this directory on your server, you will find the `db.sqlite3` file.
 
 This file holds all application data like user accounts, your vouchers/giftcards/coupons and so on.
-
-## Backups
-
-The `db.sqlite3` database file holds all application data.
-
-Therefore, by backing up this file of the bind mount volume in total, all application data is saved.
-
-> [!WARNING]
-> Read the official [SQLite3 documentation](https://sqlite.org/backup.html) regarding backups.
-
-### Manual Django Backups
-
-You can alternatively dump the SQLite database content manually using Django's `manage.py`. This may help if something bricks and you have to re-import your application data into a freshly spawned VoucherVault container.
-
-Proceed as follows:
-
-#### Export data | Create Backup
-````
-# exec into the vouchervault container
-docker exec -it vouchervault bash
-
-# export sqlite3 database tables into outfile
-python manage.py dumpdata auth.group > database/backup_db_table_groups.json
-python manage.py dumpdata auth.user > database/backup_db_table_users.json
-python manage.py dumpdata myapp.item > database/backup_db_table_items.json
-python manage.py dumpdata myapp.transaction > database/backup_db_table_transactions.json
-````
-
-#### Import data | Recover Backup:
-````
-# import old backup outfiles into sqlite3
-python manage.py loaddata database/backup_db_table_groups.json
-python manage.py loaddata database/backup_db_table_users.json
-python manage.py loaddata database/backup_db_table_items.json
-python manage.py loaddata database/backup_db_table_transactions.json
-````
