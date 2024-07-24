@@ -1,3 +1,4 @@
+# General Backups
 The `db.sqlite3` database file in the Docker bind mount volume holds all application data.
 
 Therefore, by backing up this file of the bind mount volume in total, all application data is saved.
@@ -5,13 +6,13 @@ Therefore, by backing up this file of the bind mount volume in total, all applic
 > [!WARNING]
 > Read the official [SQLite3 documentation](https://sqlite.org/backup.html) regarding backups.
 
-## Manual Django Backups
+# Manual Django Backups
 
 You can alternatively dump the SQLite database content manually using Django's `manage.py`. This may help if something bricks and you have to re-import your application data into a freshly spawned VoucherVault container.
 
 Proceed as follows:
 
-#### Export data | Create Backup
+## Export data | Create Backup
 ````
 # exec into the vouchervault container
 docker exec -it vouchervault bash
@@ -23,7 +24,7 @@ python manage.py dumpdata myapp.item > database/backup_db_table_items.json
 python manage.py dumpdata myapp.transaction > database/backup_db_table_transactions.json
 ````
 
-#### Import data | Recover Backup:
+## Import data | Recover Backup:
 ````
 # import old backup outfiles into sqlite3
 python manage.py loaddata database/backup_db_table_groups.json
