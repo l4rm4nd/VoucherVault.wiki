@@ -2,7 +2,7 @@ VocherVault builds and releases Docker images automatically via a GitHub CI on D
 
 Therefore, you can use the pre-build images without building locally yourself.
 
-## Docker Compose
+# Docker Compose
 
 An example `docker-compose.yml` file is provided [here](https://github.com/l4rm4nd/VoucherVault/blob/main/docker/docker-compose.yml).
 
@@ -16,7 +16,7 @@ sudo chown -R www-data:www-data volume-dir/*
 # spawn the container stack
 docker compose -f docker/docker-compose.yml up
 ````
-## Versioning
+# Versioning
 
 VoucherVault follows the Conventional Commits standard. 
 
@@ -26,7 +26,7 @@ No one stops you from using the `latest` image tag but I recommend pinning a min
 
 This is safer for automatic upgrades and you still get recent patches as well as bug fixes.
 
-## Environment Variables
+# Environment Variables
 
 The VoucherVault container takes various environment variables:
 
@@ -39,7 +39,7 @@ The VoucherVault container takes various environment variables:
 | `PORT`                   | Defines a custom port. Used to set `CSRF_TRUSTED_ORIGINS` in conjunction with the `DOMAIN` environment variable for the Django framework. Only necessary, if VoucherVault is operated on a different port than `8000`, `80` or `443`. | `8000`                     | Optional            |
 | `REDIS_HOST`             | Defines the Redis instance to use for Django-Celery-Beat task processing.                                       | `redis`                    | Optional            |
 
-## Docker Volumes
+# Docker Volumes
 
 VoucherVault makes use of Docker bind mount volumes.
 
@@ -47,7 +47,7 @@ The container's `docker-compose.yml` file declares a single volume mapping. It m
 
 This is necessary in order to persist data over container restarts.
 
-### Default Location
+## Default Location
 
 The default location where the container's database data is mounted on your Docker host server is:
 
@@ -58,7 +58,7 @@ Within this directory on your server, you will find the `db.sqlite3` file.
 
 This file holds all application data like user accounts, your vouchers/giftcards/coupons and so on.
 
-### Permissions
+## Permissions
 
 The container runs as low-privileged `www-data` user. 
 
