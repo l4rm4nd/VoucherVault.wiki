@@ -1,10 +1,19 @@
-VoucherVault is developed with the Django framework.
+# Authentication
 
-Therefore, one can use native Django tools to recover a user's password or create new user accounts.
+VoucherVault is built using the Django framework. Therefore, you can use the official Django documentation to manage user accounts.
 
-May read [here](https://docs.djangoproject.com/en/5.0/topics/auth/default/).
+### Default Login
+
+VoucherVault create an `admin` user automatically during first start. The corresponding password is auto-generated and displayed in the container logs once. Please ensure to note down this password, as it will not be shown again after container restarts.
+
+````
+# inspect container logs to retrieve admin password
+docker compose logs -f
+````
 
 ### Create Admin Users
+
+https://docs.djangoproject.com/en/5.0/topics/auth/default/#creating-users
 
 ````
 # exec into container
@@ -15,6 +24,8 @@ python manage.py createsuperuser
 ````
 
 ### Change User Passwords
+
+https://docs.djangoproject.com/en/5.0/topics/auth/default/#changing-passwords
 
 ````
 # exec into container
