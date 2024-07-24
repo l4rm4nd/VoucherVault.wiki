@@ -19,6 +19,16 @@ You can use the `Test` button to test your defined Apprise URLs. If everything w
 > 
 > You can click the `Test` button again to ensure notification are still working though.
 
+## Disable Notifications
+
+Browse the VoucherVault web application and login.
+
+Now use the top right user profile section to access the `Notification Settings`.
+
+Remove all previously configured Apprise URLs by clearing the input form.
+
+Then hit the button `Update`. Notifications are disabled now.
+
 ## Adjust Expiry Check Interval
 
 The interval, how often items are checked against a potential expiry, is pre-defined (every Monday at 9AM) in the Django admin area. 
