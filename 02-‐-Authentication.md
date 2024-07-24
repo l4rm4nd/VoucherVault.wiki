@@ -1,5 +1,3 @@
-# Authentication
-
 VoucherVault is built using the Django framework. Therefore, you can use the official Django documentation to manage user accounts.
 
 In general, you can log into VoucherVault using your superuser `admin` account and create new users in the admin panel at `/admin`.
