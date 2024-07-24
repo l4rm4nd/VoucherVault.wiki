@@ -24,6 +24,8 @@ If you create new users on VoucherVault, you must at least assign the `Staff sta
 
 # Create Admin Users
 
+Via the HTTP admin portal or via CLI.
+
 https://docs.djangoproject.com/en/5.0/topics/auth/default/#creating-superusers
 
 ````
@@ -35,6 +37,8 @@ python manage.py createsuperuser
 ````
 
 # Change User Passwords
+
+In user profile settings for regular users or Via the HTTP admin portal as superuser. Alternatively, using the CLI.
 
 https://docs.djangoproject.com/en/5.0/topics/auth/default/#changing-passwords
 
