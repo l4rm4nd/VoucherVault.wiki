@@ -14,7 +14,7 @@ mkdir -p ./volume-data/database
 sudo chown -R www-data:www-data volume-dir/*
 
 # spawn the container stack
-docker compose -f docker/docker-compose.yml up
+docker compose -f docker-compose.yml up
 ````
 # Versioning
 
