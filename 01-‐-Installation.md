@@ -48,7 +48,7 @@ The VoucherVault container takes various environment variables:
 
 VoucherVault makes use of Docker bind mount volumes.
 
-The container's `docker-compose.yml` file declares a single volume mapping. It maps the container's database folder to the Docker host server, spawning VoucherVault.
+The container's `docker-compose.yml` file declares a single volume mapping. It maps the container's database folder to the Docker host server that spawns VoucherVault.
 
 This is necessary in order to persist data over container restarts.
 
