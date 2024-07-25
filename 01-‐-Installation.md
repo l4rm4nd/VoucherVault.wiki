@@ -2,6 +2,16 @@ VocherVault builds and releases Docker images automatically via a GitHub CI on D
 
 Therefore, you can use the pre-build images without building locally yourself.
 
+# Versioning
+
+VoucherVault follows the Conventional Commits standard. 
+
+Therefore, you will find `patch`, `minor` and `major` release version tags on DockerHub.
+
+No one stops you from using the `latest` image tag but I recommend pinning a minor version series tag such as `0.1.x`.
+
+This is safer for automatic upgrades and you still get recent patches as well as bug fixes.
+
 # Docker Compose
 
 An example `docker-compose.yml` file is provided [here](https://github.com/l4rm4nd/VoucherVault/blob/main/docker/docker-compose.yml).
@@ -20,16 +30,6 @@ docker compose -f docker-compose.yml up
 Once the container is up and running, you can access the web portal at http://127.0.0.1:8000.
 
 The default username is admin. The default password is auto-generated. You can obtain the auto-generated password via the Docker container logs.
-
-# Versioning
-
-VoucherVault follows the Conventional Commits standard. 
-
-Therefore, you will find `patch`, `minor` and `major` release version tags on DockerHub.
-
-No one stops you from using the `latest` image tag but I recommend pinning a minor version series tag such as `0.1.x`.
-
-This is safer for automatic upgrades and you still get recent patches as well as bug fixes.
 
 # Environment Variables
 
