@@ -5,7 +5,7 @@ Upgrading to a newer VoucherVault release version is typically straight-forward.
 1. Backup your Docker bind mount volume according to [this wiki entry](https://github.com/l4rm4nd/VoucherVault/wiki/99-%E2%80%90-Backups)
 2. Stop the VoucherVault stack via `docker compose down`
 3. Edit the `docker-compose.yml` and pin the newly released version tag
-4. Spawm the VoucherVault stack via `docker compose up -d`
+4. Spawn the VoucherVault stack via `docker compose up -d`
 
 Once spawned, an automatic database migration takes place. This will adjust the database model if necessary and ensures that the new VoucherVault instance works with your old data. The logs will look like the following:
 
