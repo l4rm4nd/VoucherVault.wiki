@@ -1,7 +1,7 @@
 # General Backup Strategy
-The `db.sqlite3` database file in the Docker bind mount volume holds all application data.
+The `./volume-data/database` Docker bind mount volume holds all application data.
 
-Therefore, by backing up this file or the bind mount volume in general, all application data is saved.
+Therefore, by backing up this bind mount volume, all application data is saved.
 
 > [!WARNING]
 > Read the official [SQLite3 documentation](https://sqlite.org/backup.html) regarding backups.
@@ -35,3 +35,5 @@ python manage.py loaddata database/backup_db_table_users.json
 python manage.py loaddata database/backup_db_table_items.json
 python manage.py loaddata database/backup_db_table_transactions.json
 ````
+> [!WARNING]
+> Also copy the `./volume-data/database/uploads` folder to another secure location. This folder holds your user file uploads (PDFs and/or images).
