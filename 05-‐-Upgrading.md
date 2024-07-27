@@ -5,15 +5,39 @@ Upgrading to a newer VoucherVault release version is typically straight-forward.
 1. Backup your Docker bind mount volume according to [this wiki entry](https://github.com/l4rm4nd/VoucherVault/wiki/99-%E2%80%90-Backups)
 2. Stop the VoucherVault stack via `docker compose down`
 3. Edit the `docker-compose.yml` and pin the newly released version tag
-4. Stop the VoucherVault stack via `docker compose up -d`
+4. Spawm the VoucherVault stack via `docker compose up -d`
 
-Once spawned, an automatic database migration takes place. This will adjust the database model if necessary and ensures that the new VoucherVault instance works with your old data.
+Once spawned, an automatic database migration takes place. This will adjust the database model if necessary and ensures that the new VoucherVault instance works with your old data. The logs will look like the following:
+
+````
+vouchervault        | [~] Identified database file db.slite3. Skipping DB init.
+vouchervault        | [~] Migrating changes to the database
+vouchervault        | No changes detected
+vouchervault        | No changes detected in app 'myapp'
+vouchervault        | Operations to perform:
+vouchervault        |   Apply all migrations: admin, auth, contenttypes, django_celery_beat, myapp, sessions
+vouchervault        | Running migrations:
+vouchervault        |   Applying myapp.0002_item_file... OK
+vouchervault        |   Applying myapp.0003_remove_item_file_item_file_content_type_and_more... OK
+vouchervault        |   Applying myapp.0004_remove_item_file_content_type_remove_item_file_data_and_more... OK
+vouchervault        |   Applying myapp.0005_remove_item_file_item_file_path... OK
+vouchervault        |   Applying myapp.0006_remove_item_file_path_item_file... OK
+vouchervault        |   Applying myapp.0007_alter_item_file... OK
+vouchervault        |   Applying myapp.0008_item_value_type... OK
+vouchervault        | Operations to perform:
+vouchervault        |   Apply all migrations: myapp
+vouchervault        | Running migrations:
+vouchervault        |   No migrations to apply.
+vouchervault        | [~] Starting Celery worker and beat
+vouchervault        | [i] Changing DB ownership to www-data
+vouchervault        | [i] Spawning the application server
+````
 
 Then, you can log into your VoucherVault instance and enjoy the new features and bug fixes.
 
 # Troubleshooting
 
-In rare circumstances it may be possible that automatic database migrations are not possible.
+In rare circumstances, it may be possible that automatic database migrations are not possible.
 
 If so, you may have to issue another manual database migration. To do so:
 
