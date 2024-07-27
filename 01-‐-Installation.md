@@ -57,9 +57,9 @@ The default location where the container's database data is mounted on your Dock
 ````
 ./volume-data/database
 ````
-Within this directory on your server, you will find the `db.sqlite3` file.
+Within this directory on your server, you will find the `db.sqlite3` file as well as user-specific file uploads (PDFs and images).
 
-This file holds all application data like user accounts, your vouchers/giftcards/coupons and so on.
+The `db.sqlite3` file holds application data like user accounts, your vouchers/giftcards/coupons and so on. The uploads folder holds the PDFs and/or images of your vouchers/giftcards/coupons (since release v1.0.0).
 
 ## Permissions
 
