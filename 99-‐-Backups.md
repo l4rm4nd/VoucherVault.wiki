@@ -1,5 +1,5 @@
 # General Backup Strategy
-The `./volume-data/database` Docker bind mount volume holds all application data.
+The `./volume-data/database` Docker bind mount volume holds all application data. The `db.sqlite3` holds database related data and the `uploads` folder holds your user-related file upload data such as PDFs and/or images of vouchers/coupons/giftcards and so on.
 
 Therefore, by backing up this bind mount volume, all application data is saved.
 
