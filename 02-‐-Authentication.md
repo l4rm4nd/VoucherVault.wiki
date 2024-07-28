@@ -62,3 +62,31 @@ You can change this behaviour via the environment variable `OIDC_CREATE_USER`. I
 If OIDC authentication is enabled, only superuser accounts like `admin` can use the local authentication. 
 
 All other user accounts, typically onboarded via OIDC, can only use the OIDC login flow. Furthermore, once authenticated, OIDC users cannot change their password as the password will never be used for local authentication.
+
+## Setup
+
+The OIDC setup was tested against Authentik IdP:
+
+### Create Provider
+
+1. Log into Authentik as admin
+1. Create a new Provider at `/if/admin/#/core/providers`
+   1.   Choose client type `confident`
+   1.   Choose client id `vauchervault`
+   1.   Add two redirect urls (`http://<FQDN>/oidc/callback/` and `http://<FQDN>/oidc/callback/`). Replace <FQDN> with your domain name.
+1. Make note of the client id and client secret; reflect those in the VoucherVault compose env variables
+1. Safe the Provider
+
+### Create Application
+
+1. Log into Authentik as admin
+1. Create a new Application at `if/admin/#/core/applications`
+   1.   Choose slug name `vouchervault`
+1. Select the previously created Provider at interfaces
+1. Safe the Application
+
+You can now head back to the Provider and inspect the summary.
+
+Reflect the OIDC configuration parameters in the VoucherVault `docker-compose.yml` file via the environment variables.
+
+Spawn or restart the VoucherVault container stack.
