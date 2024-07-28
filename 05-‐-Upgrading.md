@@ -37,9 +37,9 @@ Then, you can log into your VoucherVault instance and enjoy the new features and
 
 # Troubleshooting
 
-In rare circumstances, it may be possible that automatic database migrations are not possible.
+In rare circumstances, it may be possible that automatic database migrations fail.
 
-If so, you may have to issue another manual database migration. To do so:
+If so, you must issue a manual database migration with fixes. To do so:
 
 ````
 # exec into the vouchervault container
@@ -54,5 +54,5 @@ python manage.py migrate
 python manage.py migrate myapp
 ````
 
-> [!TIP]
+> [!WARNING]
 > During manual migrations you may be asked to provide a default value. This occurs, if there is a new database model, which requires a mandatory field. Your old database items do not have this database field yet. Therefore, you must provide a default value.
