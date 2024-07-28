@@ -49,3 +49,13 @@ docker exec -it vouchervault bash
 # create new superuser
 python manage.py changepassword <username>
 ````
+
+# OIDC Authentication
+
+If you have enabled OIDC authentication, user accounts are created automatically.
+
+You can change this behaviour via the environment variable `OIDC_CREATE_USER`. If you set this variable to `False`, OIDC authentication will only work for user accounts that were manually created by a superadmin. The important claim is the user's email address.
+
+If OIDC authentication is enabled, only superuser accounts like `admin` can use the local authentication. 
+
+All other user accounts, typically onboarded via OIDC, can only use the OIDC login flow. Furthermore, once authenticated, OIDC users cannot change their password as the password will never be used for local authentication.
