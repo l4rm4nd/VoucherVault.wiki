@@ -63,8 +63,6 @@ If OIDC authentication is enabled, only superuser accounts like `admin` can use 
 
 All other user accounts, typically onboarded via OIDC, can only use the OIDC login flow. Furthermore, once authenticated, OIDC users cannot change their password as the password will never be used for local authentication.
 
-## Setup
-
 The OIDC setup was tested against Authentik IdP:
 
 ### Create Provider
