@@ -24,7 +24,7 @@ May read [here](https://docs.djangoproject.com/en/5.0/topics/security/).
 
 Moreover, a CI workflow task is executed that runs the [Bandit](https://github.com/PyCQA/bandit) SAST scanner against VoucherVault's Python code. If any security issue is identified, the Docker image build process won't be triggered at all. 
 
-This way, you will never receive a release or new Docker image with insecure Python code.
+This way, you should never receive a release or new Docker image with publicly known insecure Python code.
 
 # Reporting a Security Issue
 
