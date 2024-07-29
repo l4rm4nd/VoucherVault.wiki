@@ -34,7 +34,11 @@ Once the container is up and running, you can access the web portal at http://12
 
 The default username is called `admin`. 
 
-The default password is auto-generated. You can obtain the password via the container logs (e.g. `docker compose logs -f`)
+The default password is auto-generated. You can obtain the password via container logs:
+
+````
+docker compose logs -f
+````
 
 ![PoC](https://github.com/user-attachments/assets/687cd97a-92ee-4711-8afc-a091b400daef)
 
