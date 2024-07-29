@@ -75,7 +75,7 @@ Users authenticating via OIDC SSO are automatically onboarded as low-priv user a
 
 You can change this behaviour by setting the environment variable `OIDC_CREATE_USER` to `False`. If disabled, OIDC authentication will only work for user accounts that were created by a superadmin beforehand manually. The important claim is the user account's email address. Note that OIDC users cannot change their password on VoucherVault as the password will never be used for authentication.
 
-If you want to grant superuser privileges to an OIDC SSO user, let the SSO user authenticate against VoucherVault, which will onboard the user account automatically. Then, manually log in as superuser `admin` at `/admin` and manually assign the `Superuser status` and `Staff status` for the account.
+If you want to grant superuser privileges to an OIDC SSO user, let the SSO user authenticate against VoucherVault, which will onboard the user account automatically. Then, manually log in as superuser at `/admin` and assign the `Superuser status` and `Staff status` for the account.
 
 ## Setup Instructions
 
