@@ -55,15 +55,18 @@ python manage.py changepassword <username>
 
 # OIDC Authentication
 
-For OIDC to work, your VoucherVault instance must be run behind a reverse proxy with TLS enabled. The reasons for this is security and strict HTTPS callback URLs of your IdP.
+> [!CAUTION]
+> For OIDC to work, your VoucherVault instance must be run behind a reverse proxy with TLS enabled. 
+>
+> The reasons for this are security and strict HTTPS callback URLs of your IdP.
 
-If you have enabled OIDC authentication, user accounts are created automatically.
+If you have enabled OIDC authentication, user accounts are created automatically on VoucherVault. Per default, as low-privileged application user.
 
-You can change this behaviour via the environment variable `OIDC_CREATE_USER`. If you set this variable to `False`, OIDC authentication will only work for user accounts that were manually created by a superadmin. The important claim is the user's email address.
+You can change this behaviour via the environment variable `OIDC_CREATE_USER`. If you set this variable to `False`, OIDC authentication will only work for user accounts that were manually created by a superadmin beforehand. The important claim is the user's email address.
 
-If OIDC authentication is enabled, only superuser accounts like `admin` can use the local authentication. 
+If OIDC authentication is enabled, only superuser accounts like `admin` can use the local authentication at `/admin`. 
 
-All other user accounts, typically onboarded via OIDC, can only use the OIDC login flow. Furthermore, once authenticated, OIDC users cannot change their password as the password will never be used for local authentication.
+All other user accounts, typically onboarded via OIDC, can only use the OIDC login flow. Furthermore, once authenticated, OIDC users cannot change their password as the password will never be used for local authentication. Except for OIDC users that have superuser privileges (admins).
 
 ## Setup Instructions
 
