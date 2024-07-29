@@ -66,13 +66,15 @@ python manage.py changepassword <username>
 >
 > The reasons for this are security and strict HTTPS callback URLs of your IdP.
 
-If you have enabled OIDC authentication, user accounts are created automatically on VoucherVault. Per default, as low-privileged application user.
+You can enable OIDC SSO by setting the environment variable `OIDC_ENABLED` to `True`. Also define all other relevant OIDC env variables properly according to your Identity provider setup. Once OIDC is enabled, the local authentication for regular user accounts is replaced by a single OIDC login button. Only superadmins are allowed to use local authentication via the `/admin` portal.
 
-You can change this behaviour via the environment variable `OIDC_CREATE_USER`. If you set this variable to `False`, OIDC authentication will only work for user accounts that were manually created by a superadmin beforehand. The important claim is the user's email address.
+![PoC](https://github.com/user-attachments/assets/63b9fafd-07e0-46e9-99fe-c76962267bd2)
 
-If OIDC authentication is enabled, only superuser accounts like `admin` can use the local authentication at `/admin`. 
+Users authenticating via OIDC SSO are automatically onboarded as low-priv user accounts on VoucherVault.
 
-All other user accounts, typically onboarded via OIDC, can only use the OIDC login flow. Furthermore, once authenticated, OIDC users cannot change their password as the password will never be used for local authentication. Except for OIDC users that have superuser privileges (admins).
+You can change this behaviour by setting the environment variable `OIDC_CREATE_USER` to `False`. If disabled, OIDC authentication will only work for user accounts that were created by a superadmin beforehand manually. The important claim is the user account's email address. Note that OIDC users cannot change their password on VoucherVault as the password will never be used for authentication.
+
+If you want to grant superuser privileges to an OIDC SSO user, let the SSO user authenticate against VoucherVault, which will onboard the user account automatically. Then, manually log in as superuser `admin` at `/admin` and manually assign the `Superuser status` and `Staff status` for the account.
 
 ## Setup Instructions
 
