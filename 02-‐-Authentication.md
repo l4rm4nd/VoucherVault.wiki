@@ -83,6 +83,8 @@ The OIDC setup was tested against Authentik IdP:
 1. Make note of the client id and client secret; reflect those in the VoucherVault compose env variables
 1. Safe the Provider
 
+![image](https://github.com/user-attachments/assets/c48bd87c-917b-4ff1-90dd-d753fec87565)
+
 ### Create Application
 
 1. Log into Authentik as admin
@@ -91,7 +93,9 @@ The OIDC setup was tested against Authentik IdP:
 1. Select the previously created Provider at interfaces
 1. Safe the Application
 
-Restart the VoucherVault container stack and enjoy OIDC auth.
+![image](https://github.com/user-attachments/assets/389672d1-2179-4119-a184-2e1366ccc2ec)
+
+Restart the VoucherVault container stack and enjoy OIDC.
 
 > [!CAUTION]
 > Please double-check the OIDC configuration on Authentik.
@@ -100,3 +104,7 @@ Restart the VoucherVault container stack and enjoy OIDC auth.
 >
 > Reflect the OIDC configuration parameters in the VoucherVault `docker-compose.yml` file via the environment variables.
 
+> [!TIP]
+> If errors occur and you want to troubleshoot, may set the env variable `DEBUG` to `True`.
+>
+> This way, you will receive detailled debug error messages within the browser.
