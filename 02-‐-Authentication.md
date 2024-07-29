@@ -55,6 +55,8 @@ python manage.py changepassword <username>
 
 # OIDC Authentication
 
+For OIDC to work, your VoucherVault instance must be run behind a reverse proxy with TLS enabled. The reasons for this is security and strict HTTPS callback URLs of your IdP.
+
 If you have enabled OIDC authentication, user accounts are created automatically.
 
 You can change this behaviour via the environment variable `OIDC_CREATE_USER`. If you set this variable to `False`, OIDC authentication will only work for user accounts that were manually created by a superadmin. The important claim is the user's email address.
@@ -73,7 +75,7 @@ The OIDC setup was tested against Authentik IdP:
 1. Create a new Provider at `/if/admin/#/core/providers`
    1.   Choose client type `confident`
    1.   Choose client id `vauchervault`
-   1.   Add two redirect urls for both protocol schemes like (`http://<FQDN>/oidc/callback/` and `https://<FQDN>/oidc/callback/`). Replace <FQDN> with your domain name.
+   1.   Add the redirect url `https://<FQDN>/oidc/callback/`). Replace <FQDN> with your domain name.
 1. Make note of the client id and client secret; reflect those in the VoucherVault compose env variables
 1. Safe the Provider
 
