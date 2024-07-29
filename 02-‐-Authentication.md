@@ -19,9 +19,16 @@ docker compose logs -f
 
 You can log into VoucherVault using your superuser `admin` account and create new users in the admin panel.
 
+![image](https://github.com/user-attachments/assets/b5773dd1-350c-4a23-9e07-36d7d4e5e8ec)
+
 # Create Admin Users
 
 Via the HTTP admin portal or via CLI.
+
+> [!WARNING]
+> If you create a new superuser via the HTTP admin portal, ensure to enable `Staff status` as well as `Superuser status`.
+
+![image](https://github.com/user-attachments/assets/5c4d0d4b-e2af-47f1-b566-7392f33e3c2f)
 
 https://docs.djangoproject.com/en/5.0/topics/auth/default/#creating-superusers
 
@@ -33,15 +40,14 @@ docker exec -it vouchervault bash
 python manage.py createsuperuser
 ````
 
-> [!WARNING]
-> If you create a new superuser via the HTTP admin portal, ensure to enable `Staff status` as well as `Superuser status`.
-
 # Change User Passwords
 
 In user profile settings for regular users or via the HTTP admin portal as superuser. Alternatively, using the CLI.
 
+![image](https://github.com/user-attachments/assets/c083d994-c2d6-4eb9-a54a-81614b36cdeb)
+
 > [!WARNING]
-> Only affects non-OIDC users as OIDC users can only authenticate via the OIDC login flow (except of superusers).
+> Only affects non-OIDC users. OIDC users can only authenticate via the OIDC login flow (except of superusers).
 
 https://docs.djangoproject.com/en/5.0/topics/auth/default/#changing-passwords
 
