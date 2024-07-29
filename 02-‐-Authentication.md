@@ -41,7 +41,7 @@ python manage.py createsuperuser
 In user profile settings for regular users or via the HTTP admin portal as superuser. Alternatively, using the CLI.
 
 > [!WARNING]
-> Only affects non-OIDC users.
+> Only affects non-OIDC users as OIDC users can only authenticate via the OIDC login flow (except of superusers).
 
 https://docs.djangoproject.com/en/5.0/topics/auth/default/#changing-passwords
 
