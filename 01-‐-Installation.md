@@ -22,12 +22,19 @@ mkdir -p ./volume-data/database
 sudo chown -R www-data:www-data volume-dir/*
 
 # spawn the container stack
-docker compose -f docker-compose.yml up
+docker compose up
 ````
 
 Once the container is up and running, you can access the web portal at http://127.0.0.1:8000.
 
-The default username is admin. The default password is auto-generated. You can obtain the auto-generated password via the Docker container logs.
+> [!WARNING]
+> If you access VoucherVault from a different URL than localhost or 127.0.0.1, you must set your FQDN via the env variable `DOMAIN`.
+>
+> Otherwise, you will observe CSRF and/or ALLOWED_HOSTS errors.
+
+The default username is called `admin`. 
+
+The default password is auto-generated. You can obtain the password via the container logs (e.g. `docker compose logs -f`)
 
 ![PoC](https://github.com/user-attachments/assets/687cd97a-92ee-4711-8afc-a091b400daef)
 
