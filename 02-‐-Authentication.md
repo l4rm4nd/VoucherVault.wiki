@@ -78,7 +78,7 @@ The OIDC setup was tested against Authentik IdP:
 1. Create a new Provider at `/if/admin/#/core/providers`
    1.   Choose client type `confident`
    1.   Choose client id `vauchervault`
-   1.   Add the redirect url `https://<FQDN>/oidc/callback/`). Replace `<FQDN>` with your VoucherVault instance's domain name.
+   1.   Add the redirect url `https://<FQDN>/oidc/callback/`. Replace `<FQDN>` with your VoucherVault instance's domain name.
 1. Make note of the client id and client secret; reflect those in the VoucherVault compose env variables
 1. Safe the Provider
 
