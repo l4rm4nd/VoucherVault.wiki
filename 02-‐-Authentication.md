@@ -87,8 +87,6 @@ The OIDC setup was tested against Authentik IdP:
 1. Select the previously created Provider at interfaces
 1. Safe the Application
 
-You can now head back to the Provider and inspect the summary.
-
 Restart the VoucherVault container stack and enjoy OIDC auth.
 
 > [!CAUTION]
