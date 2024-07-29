@@ -12,6 +12,8 @@ Here you can configure one or multiple (comma-separated) Apprise URLs.
 
 You can use the `Test` button to test your defined Apprise URLs. If everything works as expected, hit the `Update` button.
 
+![image](https://github.com/user-attachments/assets/ff313c22-90bc-4a9c-84cb-8a967fa33232)
+
 > [!WARNING]
 > The Apprise URLs are not displayed again afterwards to protect secrets.
 > 
