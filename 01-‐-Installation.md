@@ -29,6 +29,8 @@ Once the container is up and running, you can access the web portal at http://12
 
 The default username is admin. The default password is auto-generated. You can obtain the auto-generated password via the Docker container logs.
 
+![PoC](https://github.com/user-attachments/assets/687cd97a-92ee-4711-8afc-a091b400daef)
+
 # Environment Variables
 
 The VoucherVault container takes various environment variables:
