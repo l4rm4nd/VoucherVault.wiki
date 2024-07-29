@@ -98,7 +98,7 @@ sudo chown -R www-data:www-data ./volume-data/*
 
 # Reverse Proxy
 
-The container exposes an HTTP web application on TCP/8000. You can freely proxy to it. No specific setup required.
+The container exposes an unencrypted HTTP web service on TCP/8000. You can freely proxy to it. No specific setup required. Though, subdomain routing is recommended over path-related routing.
 
 If a reverse proxy is used, you must set:
 
