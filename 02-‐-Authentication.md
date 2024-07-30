@@ -13,7 +13,7 @@ Please ensure to note down this password, as it will not be shown again after co
 
 ````
 # inspect container logs to retrieve admin password
-docker compose logs -f
+docker compose -f docker-compose-sqlite.yml logs -f
 ````
 
 # Create Normal Users
@@ -67,7 +67,7 @@ python manage.py changepassword <username>
 >
 > The reasons for this are security and strict HTTPS callback URLs of your IdP.
 
-You can enable OIDC SSO by setting the environment variable `OIDC_ENABLED` to `True`. Also define all other relevant OIDC env variables properly according to your Identity provider setup. Once OIDC is enabled, the local authentication for regular user accounts is replaced by a single OIDC login button. Only superadmins are allowed to use local authentication via the `/admin` portal.
+You can enable OIDC SSO by setting the environment variable `OIDC_ENABLED` to `True`. Also define all other relevant OIDC env variables properly according to your Identity Provider setup. Once OIDC is enabled, the local authentication for regular user accounts is replaced by a single OIDC login button. Then, only superadmins are allowed to use local authentication via the `/admin` portal.
 
 ![PoC](https://github.com/user-attachments/assets/63b9fafd-07e0-46e9-99fe-c76962267bd2)
 
