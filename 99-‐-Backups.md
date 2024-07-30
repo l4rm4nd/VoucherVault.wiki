@@ -3,7 +3,9 @@ The `./volume-data/database` Docker bind mount volume holds all application data
 
 Within this bind mount directory, you will typically find:
 
-
+- The `db.sqlite3` file if `sqlite3` is used as database engine (default)
+- The `psql` directory, which holds your PostgreSQL database data if `postgres` is used as database engine
+- The `uploads` directory, which holds a subdirectory per user with user-specific file uploads (PDFs and images)
 
 Therefore, by backing up this bind mount volume, all application data is saved.
 
