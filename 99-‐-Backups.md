@@ -1,12 +1,14 @@
 # General Backup Strategy
-The `./volume-data/database` Docker bind mount volume holds all application data. 
+The `./volume-data/database` Docker bind mount volume holds all application data.
 
-The `./volume-data/database/db.sqlite3` file holds database related data. The `./volume-data/database/uploads/` directory holds your user-related file uploads such as PDFs and/or images of vouchers/coupons/giftcards and so on.
+Within this bind mount directory, you will typically find:
+
+
 
 Therefore, by backing up this bind mount volume, all application data is saved.
 
 > [!WARNING]
-> Read the official [SQLite3 documentation](https://sqlite.org/backup.html) regarding backups.
+> Read the official [SQLite3 documentation](https://sqlite.org/backup.html) or [PostgreSQL documentation](https://www.postgresql.org/docs/current/backup.html) regarding backups.
 
 # Manual Backups via Django
 
@@ -37,5 +39,3 @@ python manage.py loaddata database/backup_db_table_users.json
 python manage.py loaddata database/backup_db_table_items.json
 python manage.py loaddata database/backup_db_table_transactions.json
 ````
-> [!WARNING]
-> Also copy the `./volume-data/database/uploads` folder to another secure location. This folder holds your user file uploads (PDFs and/or images).
