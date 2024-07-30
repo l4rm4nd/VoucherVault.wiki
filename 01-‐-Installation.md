@@ -90,6 +90,11 @@ The container runs as low-privileged `www-data` user.
 
 Therefore, you have to ensure proper permissions for the persistent database bind mount volume.
 
+Otherwise, you will get the following errors:
+
+- `sqlite3.OperationalError: unable to open database file`
+- `django.db.utils.OperationalError: unable to open database file`
+
 The following command can fix permission issues:
 
 ````bash
