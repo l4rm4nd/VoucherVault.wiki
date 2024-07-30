@@ -12,17 +12,23 @@ No one stops you from using the `latest` image tag but I recommend pinning a min
 
 # Docker Compose
 
-An example `docker-compose.yml` file is provided [here](https://github.com/l4rm4nd/VoucherVault/blob/main/docker/docker-compose.yml).
+Multiple example Docker Compose files are provided in the repo's [docker directory](https://github.com/l4rm4nd/VoucherVault/tree/main/docker).
+
+For an easy installation and most users, it is recommended to use `docker-compose-sqlite.yml`.
+
+If you want to use a PostgreSQL database engine or implement OIDC SSO, check out the other examples given.
+
+To spawn VoucherVault, follow these steps:
 
 ````
-# create volume dir for persistence
+# create volume dir for persisted container data
 mkdir -p ./volume-data/database
 
 # adjust permissions
 sudo chown -R www-data:www-data volume-data/*
 
 # spawn the container stack
-docker compose up
+docker compose -f docker-compose-sqlite.yml up
 ````
 
 Once the container is up and running, you can access the web portal at http://127.0.0.1:8000.
@@ -37,7 +43,7 @@ The default username is called `admin`.
 The default password is auto-generated. You can obtain the password via container logs:
 
 ````
-docker compose logs -f
+docker compose -f docker-compose-sqlite.yml logs -f
 ````
 
 ![PoC](https://github.com/user-attachments/assets/687cd97a-92ee-4711-8afc-a091b400daef)
@@ -64,14 +70,20 @@ The VoucherVault container takes various environment variables:
 | `OIDC_OP_AUTHORIZATION_ENDPOINT` | Authorization endpoint URL of the OIDC provider.                                                                | `None`                     | Optional            |
 | `OIDC_OP_TOKEN_ENDPOINT`         | Token endpoint URL of the OIDC provider.                                                                        | `None`                     | Optional            |
 | `OIDC_OP_USER_ENDPOINT`          | User info endpoint URL of the OIDC provider.                                                                    | `None`                     | Optional            |
+| `DB_ENGINE`                      | Database engine to use (e.g., `postgres` for PostgreSQL or `sqlite3` for SQLite3).                              | `sqlite3`                  | Optional            |
+| `POSTGRES_HOST`                  | Hostname for the PostgreSQL database.                                                                           | `db`                       | Optional            |
+| `POSTGRES_PORT`                  | Port number for the PostgreSQL database.                                                                        | `5432`                     | Optional            |
+| `POSTGRES_USER`                  | PostgreSQL database user.                                                                                       | `vouchervault`             | Optional            |
+| `POSTGRES_PASSWORD`              | PostgreSQL database password.                                                                                   | `vouchervault`             | Optional            |
+| `POSTGRES_DB`                    | PostgreSQL database name.                                                                                       | `vouchervault`             | Optional            |
 
 # Docker Volumes
 
 VoucherVault makes use of Docker bind mount volumes.
 
-The container's `docker-compose.yml` file declares a single volume mapping. It maps the container's database folder to the Docker host server that spawns VoucherVault.
+The Docker Compose files provided declare a single volume mapping. The container's database folder is mapped to the Docker host server.
 
-This is necessary in order to persist data over container restarts.
+This is necessary to persist data over container restarts.
 
 ## Default Location
 
@@ -80,9 +92,11 @@ The default location where the container's database data is mounted on your Dock
 ````
 ./volume-data/database
 ````
-Within this directory on your server, you will find the `db.sqlite3` file as well as user-specific file uploads (PDFs and images) within the `uploads` dir.
+Within this directory on your server, you will find:
 
-The `db.sqlite3` file holds application data like user accounts, your vouchers/giftcards/coupons and so on. The `uploads` directory holds the PDFs and/or images of your vouchers/giftcards/coupons (since release v1.0.0), grouped by username folders.
+- The `db.sqlite3` file if `sqlite3` is used as database engine (default)
+- The `psql` directory, which holds your PostgreSQL database data if `postgres` is used as database engine
+- The `uploads` directory, which holds a subdirectory per user with user-specific file uploads (PDFs and images)
 
 ## Permissions
 
@@ -95,7 +109,7 @@ Otherwise, you will get the following errors:
 - `sqlite3.OperationalError: unable to open database file`
 - `django.db.utils.OperationalError: unable to open database file`
 
-The following command can fix permission issues:
+The following command may fix permission issues:
 
 ````bash
 sudo chown -R www-data:www-data ./volume-data/*
