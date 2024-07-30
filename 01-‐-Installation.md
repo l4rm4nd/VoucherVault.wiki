@@ -19,7 +19,7 @@ An example `docker-compose.yml` file is provided [here](https://github.com/l4rm4
 mkdir -p ./volume-data/database
 
 # adjust permissions
-sudo chown -R www-data:www-data volume-dir/*
+sudo chown -R www-data:www-data volume-data/*
 
 # spawn the container stack
 docker compose up
