@@ -12,7 +12,7 @@ Therefore, by backing up this bind mount volume, all application data is saved.
 > [!WARNING]
 > Read the official [SQLite3 documentation](https://sqlite.org/backup.html) or [PostgreSQL documentation](https://www.postgresql.org/docs/current/backup.html) regarding backups.
 
-# Manual Backups via Django
+# Manual SQLite3 Backups via Django
 
 You can also dump the SQLite database content manually using Django's `manage.py`. 
 
