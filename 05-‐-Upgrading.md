@@ -39,7 +39,11 @@ Then, you can log into your VoucherVault instance and enjoy the new features and
 
 In rare circumstances, it may be possible that automatic database migrations fail.
 
-If so, you must issue a manual database migration with fixes. To do so:
+If so, you have to troubleshoot.
+
+## Manual Database Migration
+
+You can issue a manual database migration like so:
 
 ````
 # exec into the vouchervault container
@@ -56,3 +60,18 @@ python manage.py migrate myapp
 
 > [!WARNING]
 > During manual migrations you may be asked to provide a default value. This occurs, if there is a new database model, which requires a mandatory field. Your old database items do not have this database field yet. Therefore, you must provide a default value.
+
+## Container Error Logging
+
+You may find helpful error messages in the container logs:
+
+````
+docker compose logs -f
+````
+
+## Enabling Django Debug Mode
+
+You can use the environment variable `DEBUG` and set it to `True`.
+
+This way, if the Django web application is browsable, you will receive helpful debug messages in the browser in case something goes wrong.
+
