@@ -37,11 +37,15 @@ Then, you can log into your VoucherVault instance and enjoy the new features and
 
 # Troubleshooting
 
-In rare circumstances, it may be possible that automatic database migrations fail.
+In rare circumstances, it may be possible that a new VoucherVault version and upgrade does not work for you.
 
-If so, you have to troubleshoot.
+If so, you have to troubleshoot and provide your logs via GitHub issues.
 
 ## Manual Database Migration
+
+Sometimes, automatic database migrations in Django do not work. 
+
+Especially, if a new VoucherVault version introduces new database model fields or adjusted older ones. In this case, your old database scheme must be upgraded. 
 
 You can issue a manual database migration like so:
 
