@@ -28,6 +28,9 @@ Some cool features:
 - The upload function allows you to upload an image (jpg, jpeg, png) or PDF (pdf) file into VoucherVault. Therefore, you can make a screenshot of your physical voucher, coupon, loyalty or giftcard and store it securely within VoucherVault.
 - If you choose the item type `Coupon`, you can toggle the `Value` input field from a monetary value to percentage. This is for example helpful, if the coupon itself has no specific monetary value but provides a % discount. Just click the small button and it will switch from money to percent.
 
+> [!WARNING]
+> The QR code scanning via camera stream does only work if VoucherVault is run behind a reverse proxy with TLS. The browser feature used by JavaScript requires HTTPS.
+
 # Inspecting an Item
 
 Just browse the Inventory application area and click a specific item.
