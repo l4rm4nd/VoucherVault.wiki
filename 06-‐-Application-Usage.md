@@ -6,22 +6,21 @@ Nonetheless, we will handle some key aspects in this wiki.
 
 In the left side navigation pane of the web application, you will find a `Dashboard` field.
 
+Click it and you access the VoucherVault dashboard.
+
 # The Inventory
 
 In the left side navigation pane of the web application, you will find a `Inventory` field.
 
-Once clicked, you will see all items available in VoucherVault.
+Click it and you will see all items available in VoucherVault.
 
 Futhermore, you can use the search bar to filter and find specific items.
-
 
 # Creating Items
 
 In the left side navigation pane of the web application, you will find a `Create New Item` field.
 
-If you click this field, a new item can be created.
-
-Here, you can freely choose the type of item to create.
+Click it and you can create a new item.
 
 Some cool features:
 
@@ -44,7 +43,7 @@ This view will:
 
 # Switching Themes
 
-Vie the sun icon in the header of the web application, you can toggle between light and dark theme mode.
+Via the sun icon in the header of the web application, you can toggle between light and dark theme.
 
 The default theme defined is dark.
 
