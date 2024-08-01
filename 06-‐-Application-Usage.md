@@ -24,7 +24,7 @@ Click it and you can create a new item.
 
 Some cool features:
 
-- The redeem input field allows you to enable your camera. The camera is then used to scan for a QR code. Just hold the QR code in front of your (back) camera. The JS library should be able to detect and parse the QR code. If successful, the QR code's content will be inserted automatically into the redeem input field. No need to manually type it in, nice!
+- The redeem code input field can be filled out manually by typing or by using your webcam/smartphone camera. Just tap the camera icon, wait until it blinks in red color and scan the QR code with your rear camera. No video stream is shown back to you, but you will get it working. A rough scan will work, just hold the camera still - targeting the QR/EAN13 code. Once the QR/EAN13 code was read successfully, the camera icon stops blinking. Then, the redeem input field is filled out with the scanned QR/EAN13 code.
 - The upload function allows you to upload an image (jpg, jpeg, png) or PDF (pdf) file into VoucherVault. Therefore, you can make a screenshot of your physical voucher, coupon, loyalty or giftcard and store it securely within VoucherVault.
 - If you choose the item type `Coupon`, you can toggle the `Value` input field from a monetary value to percentage. This is for example helpful, if the coupon itself has no specific monetary value but provides a % discount. Just click the small button and it will switch from money to percent.
 
