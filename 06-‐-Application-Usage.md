@@ -36,7 +36,7 @@ This will redirect you to the detailed item view.
 
 This view will:
 
-- Showcase all item details such as issue date, expiry date, monetary or percentage value and the description. Additionally, a file download button is displayed if you have priorly uploaded a file. Moreover, the redeem code is displayed as QR code or EAN13 barcode. To protect you from a privacy risk (shoulder-surfing), the redeem code is displayed blurred. Just click or tap the blurred image to unblur.
+- Showcase all item details such as issue date, expiry date, monetary or percentage value and the description. Also the PIN field if one was set. Additionally, a file download button is displayed if you have priorly uploaded a file. Moreover, the redeem code is displayed as QR code or EAN13 barcode. To protect this sensitive code (e.g. against shoulder-surfing), the redeem code is displayed blurred. Just click or tap the blurred image to unblur.
 - Allow you to edit and delete the item
 - Allow you to mark the item as used. This will define the item's value to 0 and mark it as used.
 - Allow you to add a redemption to the transaction history if the item's type is giftcard. Just provide a small description about the redemption and the amount you have redeemed from the giftcard. This will add the new entry to the transaction history and subtract the redeemed value from the remaining item value. Made a mistake during submission? No issue, just delete the individual transaction history entry.
