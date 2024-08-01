@@ -1,0 +1,70 @@
+The VoucherVault web application should be self-explanatory.
+
+Nonetheless, we will handle some key aspects in this wiki.
+
+# The Dashboard
+
+In the left side navigation pane of the web application, you will find a `Dashboard` field.
+
+# The Inventory
+
+In the left side navigation pane of the web application, you will find a `Inventory` field.
+
+Once clicked, you will see all items available in VoucherVault.
+
+Futhermore, you can use the search bar to filter and find specific items.
+
+
+# Creating Items
+
+In the left side navigation pane of the web application, you will find a `Create New Item` field.
+
+If you click this field, a new item can be created.
+
+Here, you can freely choose the type of item to create.
+
+Some cool features:
+
+- The redeem input field allows you to enable your camera. The camera is then used to scan for a QR code. Just hold the QR code in front of your (back) camera. The JS library should be able to detect and parse the QR code. If successful, the QR code's content will be inserted automatically into the redeem input field. No need to manually type it in, nice!
+- The upload function allows you to upload an image (jpg, jpeg, png) or PDF (pdf) file into VoucherVault. Therefore, you can make a screenshot of your physical voucher, coupon, loyalty or giftcard and store it securely within VoucherVault.
+- If you choose the item type `Coupon`, you can toggle the `Value` input field from a monetary value to percentage. This is for example helpful, if the coupon itself has no specific monetary value but provides a % discount. Just click the small button and it will switch from money to percent.
+
+# Inspecting an Item
+
+Just browse the Inventory application area and click a specific item.
+
+This will redirect you to the detailed item view.
+
+This view will:
+
+- Showcase all item details such as issue date, expiry date, monetary or percentage value and the description. Additionally, a file download button is displayed if you have priorly uploaded a file. Moreover, the redeem code is displayed as QR code or EAN13 barcode. To protect you from a privacy risk (shoulder-surfing), the redeem code is displayed blurred. Just click or tap the blurred image to unblur.
+- Allow you to edit and delete the item
+- Allow you to mark the item as used. This will define the item's value to 0 and mark it as used.
+- Allow you to add a redemption to the transaction history if the item's type is giftcard. Just provide a small description about the redemption and the amount you have redeemed from the giftcard. This will add the new entry to the transaction history and subtract the redeemed value from the remaining item value. Made a mistake during submission? No issue, just delete the individual transaction history entry.
+
+# Switching Themes
+
+Vie the sun icon in the header of the web application, you can toggle between light and dark theme mode.
+
+The default theme defined is dark.
+
+Your selection will create a new item in your browser's local storage to keep track of your theme choice.
+
+# Profile Settings
+
+Via the top right profile icon you can access your user-related settings.
+
+This area allows you to:
+
+- Change your current user password to a new one
+- Configure Apprise URLs for expiry notifications
+- Logout from the VoucherVault application and terminate your user session
+- If you are a superuser, you will also find a link to the admin panel
+
+# Django Admin
+
+The Django admin panel can be access via `/admin`.
+
+There, you can access Django's database models and entries. Please refraim from manupulating model entries, expect if you know what you are doing.
+
+Finally, you can adjust the periodic task cronjob for expiry checking to your needs.
