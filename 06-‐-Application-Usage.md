@@ -29,9 +29,9 @@ Some cool features:
 - If you choose the item type `Coupon`, you can toggle the `Value` input field from a monetary value to percentage. This is for example helpful, if the coupon itself has no specific monetary value but provides a % discount. Just click the small button and it will switch from money to percent.
 
 > [!WARNING]
-> The QR/EAN13 code scanning by camera does only work if VoucherVault is run behind a reverse proxy with TLS. The browser feature used by the ZXing JavaScript library requires HTTPS. Furthermore, you are likely tasked to approve camera access for the first time enabling the camera scan feature.
+> The QR/EAN13 code scanning by camera does only work if VoucherVault is run behind a reverse proxy with TLS or accessed via 127.0.0.1 or localhost. The browser feature used by the ZXing JavaScript library requires HTTPS. Furthermore, you are likely tasked to approve camera access for the first time enabling the camera scan feature.
 >
-> Furthermore, some QR/EAN13 codes may not be scanned (e.g., when being very small). This depends on your camera in use as well as the ability to properly focus. Finally, brightness and QR/EAN13 code readability are important too.
+> Whether scanning works, depends on your camera in use. Quality, focus, brightness and QR/EAN13 code readability are important factors. Samsung smartphones using Google Chrome browser are known to have issues. Use FireFox instead!
 
 # Inspecting an Item
 
