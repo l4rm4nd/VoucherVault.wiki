@@ -31,7 +31,10 @@ Some cool features:
 > [!WARNING]
 > The QR/EAN13 code scanning by camera does only work if VoucherVault is run behind a reverse proxy with TLS or accessed via 127.0.0.1 or localhost. The browser feature used by the ZXing JavaScript library requires HTTPS. Furthermore, you are likely tasked to approve camera access for the first time enabling the camera scan feature.
 >
-> Whether scanning works, depends on your camera in use. Quality, focus, brightness and QR/EAN13 code readability are important factors. Samsung smartphones using Google Chrome browser are known to have issues. Use FireFox instead!
+> Whether scanning works, depends on your camera in use. Quality, focus, brightness and QR/EAN13 code readability are important factors.
+
+> [!DANGER]
+> Samsung smartphones using the Google Chrome browser are known to have issues (with `getUserMedia()` and properly focusing). If scanning often fails, please use a different mobile browser like FireFox.
 
 # Inspecting an Item
 
