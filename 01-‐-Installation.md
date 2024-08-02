@@ -4,13 +4,17 @@ Therefore, you can use the pre-build images without building locally yourself.
 
 # Versioning
 
-VoucherVault follows the Conventional Commits standard. 
+VoucherVault follows the [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) specification. 
 
 Therefore, you will find `patch`, `minor` and `major` release version tags on DockerHub.
 
 No one stops you from using the `latest` image tag but I recommend pinning a minor version series tag such as `1.4.x`. This is safer for automatic upgrades and you still get recent patches as well as bug fixes. 
 
-New features will be released by bumping the minor version. Breaking changes will be released by bumping the major version.
+In short:
+
+- Small code changes, bug fixes and refactorings will be released by bumping the patch version (e.g. from 1.4.1 to 1.4.2)
+- New features will be released by bumping the minor version (e.g. from 1.4.1 to 1.5.0)
+- Breaking changes will be released by bumping the major version (e.g. from 1.4.1 to 2.0.0)
 
 # Docker Compose
 
