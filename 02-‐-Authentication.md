@@ -126,7 +126,7 @@ Authelia is typically configured via a configuration.yml file.
 
 Please adjust this configuration file and add an OIDC identity provider. This requires a securely generated client ID and secret value.
 
-#### Creating a Client ID and Secret
+#### Create Client ID and Secret
 
 For this, you first have to create a secure client ID and secret [[docs here](https://www.authelia.com/integration/openid-connect/frequently-asked-questions/#how-do-i-generate-a-client-identifier-or-client-secret)]:
 
@@ -140,7 +140,7 @@ docker run authelia/authelia:latest authelia crypto hash generate pbkdf2 --varia
 
 Please note those values down as you will need them later.
 
-#### Adding OIDC Provider
+#### Add Identity Provider
 
 Now go ahead and add the following to Authelia's `configuration.yml` file:
 
