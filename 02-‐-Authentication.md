@@ -79,9 +79,11 @@ If you want to grant superuser privileges to an OIDC SSO user, let the SSO user 
 
 ## Setup Instructions
 
+### Authentik
+
 The OIDC setup was tested against Authentik IdP:
 
-### Create Provider
+#### Create Provider
 
 1. Log into Authentik as admin
 1. Create a new Provider at `/if/admin/#/core/providers`
@@ -94,7 +96,7 @@ The OIDC setup was tested against Authentik IdP:
 
 ![image](https://github.com/user-attachments/assets/c48bd87c-917b-4ff1-90dd-d753fec87565)
 
-### Create Application
+#### Create Application
 
 1. Log into Authentik as admin
 1. Create a new Application at `if/admin/#/core/applications`
@@ -117,3 +119,101 @@ Restart the VoucherVault container stack and enjoy OIDC.
 > If errors occur and you want to troubleshoot, may set the env variable `DEBUG` to `True`.
 >
 > This way, you will receive detailled debug error messages within the browser.
+
+### Authelia
+
+Authelia is typically configured via a configuration.yml file.
+
+Please adjust this configuration file and add an OIDC identity provider. This requires a securely generated client ID and secret value.
+
+#### Creating a Client ID and Secret
+
+For this, you first have to create a secure client ID and secret [[docs here](https://www.authelia.com/integration/openid-connect/frequently-asked-questions/#how-do-i-generate-a-client-identifier-or-client-secret)]:
+
+````
+# create client ID
+docker run authelia/authelia:latest authelia crypto rand --length 72 --charset rfc3986
+
+# create client secret
+docker run authelia/authelia:latest authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 72 --random.charset rfc3986
+````
+
+Please note those values down as you will need them later.
+
+#### Adding OIDC Provider
+
+Now go ahead and add the following to Authelia's `configuration.yml` file:
+
+````
+identity_providers:
+  oidc:
+    hmac_secret: 'my-secure-hmac-secret-key-to-change'
+    jwks:
+      - key_id: 'VoucherVault'
+        algorithm: 'RS256'
+        use: 'sig'
+        certificate_chain: |
+          -----BEGIN CERTIFICATE-----
+          <PASTE-HERE-YOUR-PUBLIC-KEY-DATA>
+          -----END CERTIFICATE-----
+        key: |
+          -----BEGIN PRIVATE KEY-----
+          <PASTE-HERE-YOUR-PRIVATE-KEY-DATA>
+          /G4YsfhUe0KnASTsxFA0oF0=
+          -----END PRIVATE KEY-----
+    enable_client_debug_messages: false
+    minimum_parameter_entropy: 8
+    enforce_pkce: 'public_clients_only'
+    enable_pkce_plain_challenge: false
+    enable_jwt_access_token_stateless_introspection: false
+    discovery_signed_response_alg: 'none'
+    discovery_signed_response_key_id: ''
+    require_pushed_authorization_requests: false
+    lifespans:
+      access_token: '1h'
+      authorize_code: '1m'
+      id_token: '1h'
+      refresh_token: '90m'
+    cors:
+      endpoints:
+        - 'authorization'
+        - 'token'
+        - 'revocation'
+        - 'introspection'
+      allowed_origins:
+        - 'https://vouchervault.example.com'
+      allowed_origins_from_client_redirect_uris: false
+    clients:
+      - client_id: <YOUR-GENERATED-CLIENT-ID-HERE>
+        client_name: VoucherVault OIDC
+        client_secret: '$pbkdf2-<YOUR-GENERATED-SECRET-HASH_DATA-HERE>'
+        public: false
+        authorization_policy: one_factor
+        consent_mode: explicit
+        token_endpoint_auth_method: "client_secret_post"
+        pre_configured_consent_duration: 1w
+        scopes:
+          - openid
+          - groups
+          - email
+          - profile
+        redirect_uris:
+          - https://vouchervault.example.com/oidc/callback/
+        grant_types:
+          - refresh_token
+          - authorization_code
+        response_types:
+          - code
+        response_modes:
+          - form_post
+          - query
+          - fragment
+````
+
+Please adjust the following directives or key values with your domain and secret values:
+
+- hmac_secret
+- certificate_chain
+- key
+- redirect_uris
+- client_secret
