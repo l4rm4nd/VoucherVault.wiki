@@ -159,7 +159,6 @@ identity_providers:
         key: |
           -----BEGIN PRIVATE KEY-----
           <PASTE-HERE-YOUR-PRIVATE-KEY-DATA>
-          /G4YsfhUe0KnASTsxFA0oF0=
           -----END PRIVATE KEY-----
     enable_client_debug_messages: false
     minimum_parameter_entropy: 8
@@ -217,3 +216,45 @@ Please adjust the following directives or key values with your domain and secret
 - key
 - redirect_uris
 - client_secret
+
+> [!WARNING]
+> Ensure to properly paste the public and private keys to the correct directives.
+> Ensure to provide the `$pbkdf2` value of the generated client secret - not the password itself!
+
+Afterwards, please restart Authelia to activate the new configuration.
+
+#### Adjust VoucherVault Environment Variables
+
+Now reflect the client ID and secret in VoucherVault's docker-compose.yml file as follows:
+
+````
+    environment:
+      - DOMAIN=vouchervault.example.com
+      - SECURE_COOKIES=True
+      - EXPIRY_THRESHOLD_DAYS=90
+      # ------- OPTIONAL OIDC AUTH --------
+      # Set to 'True' to enable OIDC authentication
+      - OIDC_ENABLED=True
+      # Set to 'True' to allow the creation of new users through OIDC
+      - OIDC_CREATE_USER=True
+      # The signing algorithm used by the OIDC provider (e.g., RS256, HS256)
+      - OIDC_RP_SIGN_ALGO=RS256
+      # URL of the JWKS endpoint for the OIDC provider
+      - OIDC_OP_JWKS_ENDPOINT=https://authelia.example.com/jwks.json
+      # Client ID for your OIDC RP
+      - OIDC_RP_CLIENT_ID=<YOUR-GENERATED-CLIENT-ID>
+      # Client secret for your OIDC RP
+      - OIDC_RP_CLIENT_SECRET=<YOUR-GENERATED-CLIENT-SECRET-PASSWORD>
+      # Authorization endpoint URL of the OIDC provider
+      - OIDC_OP_AUTHORIZATION_ENDPOINT=https://authelia.example.com/api/oidc/authorization
+      # Token endpoint URL of the OIDC provider
+      - OIDC_OP_TOKEN_ENDPOINT=https://authelia.example.com/api/oidc/token
+      # User info endpoint URL of the OIDC provider
+      - OIDC_OP_USER_ENDPOINT=https://authelia.example.com/api/oidc/userinfo
+````
+
+> [!WARNING]
+> Ensure to change `authelia.example.com` to the FQDN of your Authelia instance.
+> Ensure to provide the cleartext client secret password and not the `$pbkdf2` hash value!
+
+Afterwards, please restart the VoucherVault container to enable the new OIDC authentication configuration.
