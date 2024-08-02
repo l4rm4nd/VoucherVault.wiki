@@ -34,7 +34,7 @@ Some cool features:
 > Whether scanning works, depends on your camera in use. Quality, focus, brightness and QR/EAN13 code readability are important factors.
 
 > [!CAUTION]
-> Samsung smartphones using chrome-based browsers (Google Chrome, Samsung Browser, Opera) are known to have issues with `getUserMedia()` and selecting a rear camera with auto-focus support (see [this](https://github.com/w3c/mediacapture-extensions/issues/20)). Often, a wide-angle rear camera is selected that cannot autofocus and therefore fails to scan small QR/EAN13 codes close to the camera. If you use such a device + browser and scanning often fails, please use a different mobile browser like FireFox. This is currently a non-fix issue.
+> Samsung smartphones using chrome-based browsers (Google Chrome, Samsung Browser, Opera) are known to have issues with `getUserMedia()` and selecting a rear camera with auto-focus support (see [this](https://github.com/w3c/mediacapture-extensions/issues/20)). Often, a wide-angle rear camera is selected that cannot autofocus and therefore fails to scan small QR/EAN13 codes close to the camera. If you use such a device + browser and scanning often fails, please use a different mobile browser like FireFox. This is currently a wont-fix issue.
 
 # Inspecting an Item
 
