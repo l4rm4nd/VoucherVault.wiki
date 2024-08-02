@@ -122,23 +122,34 @@ Restart the VoucherVault container stack and enjoy OIDC.
 
 ### Authelia
 
-Authelia is typically configured via a configuration.yml file.
+Authelia is configured via a configuration.yml file.
 
-Please adjust this configuration file and add an OIDC identity provider. This requires a securely generated client ID and secret value.
+Please adjust this configuration file and add an OIDC identity provider.
 
-#### Create Client ID and Secret
+#### Create RSA Certificate
 
-For this, you first have to create a secure client ID and secret [[docs here](https://www.authelia.com/integration/openid-connect/frequently-asked-questions/#how-do-i-generate-a-client-identifier-or-client-secret)]:
+Authelia requires you to define a certificate (private key) via `key` and a certificate chain (public key) via `certificate_chain`.
+
+You can generate both via the following command:
 
 ````
-# create client ID
-docker run authelia/authelia:latest authelia crypto rand --length 72 --charset rfc3986
+docker run --rm authelia/authelia sh -c "authelia crypto certificate rsa generate --common-name authelia.example.com && cat public.crt && cat private.pem"
+````
+> [!WARNING]
+> Please adjust the certificate's common name to your FQDN
 
+#### Create Client Secret
+
+Authelia requires you to define a secure client secret.
+
+You can generate it via the following command:
+
+````
 # create client secret
 docker run authelia/authelia:latest authelia crypto hash generate pbkdf2 --variant sha512 --random --random.length 72 --random.charset rfc3986
 ````
 
-Please note those values down as you will need them later.
+Please note down the cleartext password as well as the `$pbkdf2` password hash for later use.
 
 #### Add Identity Provider
 
@@ -183,7 +194,7 @@ identity_providers:
         - 'https://vouchervault.example.com'
       allowed_origins_from_client_redirect_uris: false
     clients:
-      - client_id: <YOUR-GENERATED-CLIENT-ID-HERE>
+      - client_id: vouchervault
         client_name: VoucherVault OIDC
         client_secret: '$pbkdf2-<YOUR-GENERATED-SECRET-HASH_DATA-HERE>'
         public: false
@@ -242,9 +253,9 @@ Now reflect the client ID and secret in VoucherVault's docker-compose.yml file a
       # URL of the JWKS endpoint for the OIDC provider
       - OIDC_OP_JWKS_ENDPOINT=https://authelia.example.com/jwks.json
       # Client ID for your OIDC RP
-      - OIDC_RP_CLIENT_ID=<YOUR-GENERATED-CLIENT-ID>
+      - OIDC_RP_CLIENT_ID=vouchervault
       # Client secret for your OIDC RP
-      - OIDC_RP_CLIENT_SECRET=<YOUR-GENERATED-CLIENT-SECRET-PASSWORD>
+      - OIDC_RP_CLIENT_SECRET=<YOUR-GENERATED-CLIENT-SECRET-PASSWORD-CLEARTEXT>
       # Authorization endpoint URL of the OIDC provider
       - OIDC_OP_AUTHORIZATION_ENDPOINT=https://authelia.example.com/api/oidc/authorization
       # Token endpoint URL of the OIDC provider
