@@ -36,11 +36,3 @@ If you find a security issue in VoucherVault, please contact us.
 > Please refrain from opening public GitHub issues with security details.
 >
 > Just create a new issue with no details to get in touch.
-
-# 2FA Authentication
-
-Multi-Factor-Authentication (MFA or 2FA) is only available for OIDC SSO.
-
-You can configure this in your Identity Provider like Authelia or Authentik.
-
-Otherwise, if you use regular authentication via username and password, no MFA/2FA is supported.
