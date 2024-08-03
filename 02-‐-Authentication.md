@@ -137,6 +137,9 @@ Those are defined via environment variables as follows:
       # User info endpoint URL of the OIDC provider
       #- OIDC_OP_USER_ENDPOINT=https://authentik.example.com/application/o/userinfo/
 ````
+Afterwards, please restart the VoucherVault container to enable the new OIDC authentication configuration.
+
+Enjoy using OIDC SSO!
 
 ## Authelia Setup
 
