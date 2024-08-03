@@ -109,14 +109,34 @@ The OIDC setup was tested against Authentik IdP:
 
 ![image](https://github.com/user-attachments/assets/389672d1-2179-4119-a184-2e1366ccc2ec)
 
-Restart the VoucherVault container stack and enjoy OIDC.
+### Adjust VoucherVault Envs
 
-> [!CAUTION]
-> Please double-check the OIDC configuration on Authentik.
->
-> Ensure that the redirect URLs are defined correctly.
->
-> Reflect the OIDC configuration parameters in the VoucherVault `docker-compose.yml` file via the environment variables.
+Now reflect the client secret and Authentik's OIDC URLs in VoucherVault's `docker-compose.yml`.
+
+Those are defined via environment variables as follows:
+
+````
+    environment:
+      # ------- OPTIONAL OIDC AUTH --------
+      # Set to 'True' to enable OIDC authentication
+      #- OIDC_ENABLED=True
+      # Set to 'True' to allow the creation of new users through OIDC
+      #- OIDC_CREATE_USER=True
+      # The signing algorithm used by the OIDC provider (e.g., RS256, HS256)
+      #- OIDC_RP_SIGN_ALGO=RS256
+      # URL of the JWKS endpoint for the OIDC provider
+      #- OIDC_OP_JWKS_ENDPOINT=https://authentik.example.com/application/o/vouchervault/jwks/
+      # Client ID for your OIDC RP
+      #- OIDC_RP_CLIENT_ID=vouchervault
+      # Client secret for your OIDC RP
+      #- OIDC_RP_CLIENT_SECRET=<YOUR-CLIENT-SECRET-FROM-AUTHENTIK>
+      # Authorization endpoint URL of the OIDC provider
+      #- OIDC_OP_AUTHORIZATION_ENDPOINT=https://authentik.example.com/application/o/authorize/
+      # Token endpoint URL of the OIDC provider
+      #- OIDC_OP_TOKEN_ENDPOINT=https://authentik.example.com/application/o/token/
+      # User info endpoint URL of the OIDC provider
+      #- OIDC_OP_USER_ENDPOINT=https://authentik.example.com/application/o/userinfo/
+````
 
 ## Authelia Setup
 
@@ -242,9 +262,6 @@ Those are defined via environment variables as follows:
 
 ````
     environment:
-      - DOMAIN=vouchervault.example.com
-      - SECURE_COOKIES=True
-      - EXPIRY_THRESHOLD_DAYS=90
       # ------- OPTIONAL OIDC AUTH --------
       # Set to 'True' to enable OIDC authentication
       - OIDC_ENABLED=True
