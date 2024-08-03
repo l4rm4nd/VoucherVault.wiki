@@ -122,9 +122,11 @@ Restart the VoucherVault container stack and enjoy OIDC.
 
 ### Authelia
 
-Authelia is configured via a configuration.yml file.
+Authelia is configured via a `configuration.yml` file.
 
-Please adjust this configuration file and add an OIDC identity provider.
+Visiting Authelia's [public OIDC documentation](https://www.authelia.com/configuration/identity-providers/open-id-connect/?ref=blog.lrvt.de), we can obtain an example configuration. Within this example configuration, there are multiple parameters that either require a secret value or a certificate.
+
+Those must be securely generated prior adjusting the configuration. Therefore, let's generate those things!
 
 #### Create RSA Certificate
 
@@ -153,7 +155,7 @@ Please note down the cleartext password as well as the `$pbkdf2` password hash f
 
 #### Add Identity Provider
 
-Now go ahead and add the following to Authelia's `configuration.yml` file:
+Now go ahead and add the following to the end of Authelia's `configuration.yml` file:
 
 ````
 identity_providers:
@@ -220,7 +222,7 @@ identity_providers:
           - fragment
 ````
 
-Please adjust the following directives or key values with your domain and secret values:
+Please adjust the following directives to your domain and secret values:
 
 - hmac_secret
 - certificate_chain
@@ -234,9 +236,11 @@ Please adjust the following directives or key values with your domain and secret
 
 Afterwards, please restart Authelia to activate the new configuration.
 
-#### Adjust VoucherVault Environment Variables
+#### Adjust VoucherVault Envs
 
-Now reflect the client ID and secret in VoucherVault's docker-compose.yml file as follows:
+Now reflect the client secret password and Authelia's OIDC URLs in VoucherVault's `docker-compose.yml`.
+
+Those are defined via environment variables as follows:
 
 ````
     environment:
@@ -266,6 +270,8 @@ Now reflect the client ID and secret in VoucherVault's docker-compose.yml file a
 
 > [!WARNING]
 > Ensure to change `authelia.example.com` to the FQDN of your Authelia instance.
-> Ensure to provide the cleartext client secret password and not the `$pbkdf2` hash value!
+> Ensure to provide the cleartext client secret password and not the `$pbkdf2` hash value. Only holds true if you have defined a `$pbkdf2` password hash in Authelia's configuration file. If not, just paste the same secret string value.
 
 Afterwards, please restart the VoucherVault container to enable the new OIDC authentication configuration.
+
+Enjoy using OIDC SSO!
