@@ -77,6 +77,11 @@ You can change this behaviour by setting the environment variable `OIDC_CREATE_U
 
 If you want to grant superuser privileges to an OIDC SSO user, let the SSO user authenticate against VoucherVault, which will onboard the user account automatically. Then, manually log in as superuser at `/admin` and assign the `Superuser status` and `Staff status` for the account.
 
+> [!TIP]
+> If errors occur and you want to troubleshoot, may set the env variable `DEBUG` to `True`.
+>
+> This way, you will receive detailed debug error messages within the browser.
+
 ## Authentik Setup
 
 The OIDC setup was tested against Authentik IdP:
@@ -112,11 +117,6 @@ Restart the VoucherVault container stack and enjoy OIDC.
 > Ensure that the redirect URLs are defined correctly.
 >
 > Reflect the OIDC configuration parameters in the VoucherVault `docker-compose.yml` file via the environment variables.
-
-> [!TIP]
-> If errors occur and you want to troubleshoot, may set the env variable `DEBUG` to `True`.
->
-> This way, you will receive detailled debug error messages within the browser.
 
 ## Authelia Setup
 
