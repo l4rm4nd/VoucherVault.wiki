@@ -221,8 +221,8 @@ identity_providers:
         client_name: VoucherVault OIDC
         client_secret: '$pbkdf2-<YOUR-GENERATED-SECRET-HASH_DATA-HERE>'
         public: false
-        authorization_policy: one_factor
-        consent_mode: explicit
+        authorization_policy: one_factor # or two_factor to require MFA
+        consent_mode: pre-configured
         token_endpoint_auth_method: "client_secret_post"
         pre_configured_consent_duration: 1w
         scopes:
