@@ -77,13 +77,11 @@ You can change this behaviour by setting the environment variable `OIDC_CREATE_U
 
 If you want to grant superuser privileges to an OIDC SSO user, let the SSO user authenticate against VoucherVault, which will onboard the user account automatically. Then, manually log in as superuser at `/admin` and assign the `Superuser status` and `Staff status` for the account.
 
-## Setup Instructions
-
-### Authentik
+## Authentik Setup
 
 The OIDC setup was tested against Authentik IdP:
 
-#### Create Provider
+### Create Provider
 
 1. Log into Authentik as admin
 1. Create a new Provider at `/if/admin/#/core/providers`
@@ -96,7 +94,7 @@ The OIDC setup was tested against Authentik IdP:
 
 ![image](https://github.com/user-attachments/assets/c48bd87c-917b-4ff1-90dd-d753fec87565)
 
-#### Create Application
+### Create Application
 
 1. Log into Authentik as admin
 1. Create a new Application at `if/admin/#/core/applications`
@@ -120,7 +118,7 @@ Restart the VoucherVault container stack and enjoy OIDC.
 >
 > This way, you will receive detailled debug error messages within the browser.
 
-### Authelia
+## Authelia Setup
 
 Authelia is configured via a `configuration.yml` file.
 
@@ -128,7 +126,7 @@ Visiting Authelia's [public OIDC documentation](https://www.authelia.com/configu
 
 Those must be securely generated prior adjusting the configuration. Therefore, let's generate those things!
 
-#### Create RSA Certificate
+### Create RSA Certificate
 
 Authelia requires you to define a certificate (private key) via `key` and a certificate chain (public key) via `certificate_chain`.
 
@@ -140,7 +138,7 @@ docker run --rm authelia/authelia sh -c "authelia crypto certificate rsa generat
 > [!WARNING]
 > Please adjust the certificate's common name to your FQDN
 
-#### Create Client Secret
+### Create Client Secret
 
 Authelia requires you to define a secure client secret.
 
@@ -153,7 +151,7 @@ docker run authelia/authelia:latest authelia crypto hash generate pbkdf2 --varia
 
 Please note down the cleartext password as well as the `$pbkdf2` password hash for later use.
 
-#### Add Identity Provider
+### Add Identity Provider
 
 Now go ahead and add the following to the end of Authelia's `configuration.yml` file:
 
@@ -236,7 +234,7 @@ Please adjust the following directives to your domain and secret values:
 
 Afterwards, please restart Authelia to activate the new configuration.
 
-#### Adjust VoucherVault Envs
+### Adjust VoucherVault Envs
 
 Now reflect the client secret password and Authelia's OIDC URLs in VoucherVault's `docker-compose.yml`.
 
