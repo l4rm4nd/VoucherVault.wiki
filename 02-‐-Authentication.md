@@ -273,3 +273,11 @@ Those are defined via environment variables as follows:
 Afterwards, please restart the VoucherVault container to enable the new OIDC authentication configuration.
 
 Enjoy using OIDC SSO!
+
+# 2FA Authentication
+
+Multi-Factor-Authentication (MFA or 2FA) is only available for OIDC SSO.
+
+You can configure this in your Identity Provider like Authelia or Authentik.
+
+Otherwise, if you use regular authentication via username and password, no MFA/2FA is supported.
