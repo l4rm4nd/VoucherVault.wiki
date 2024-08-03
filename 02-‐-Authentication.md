@@ -160,7 +160,7 @@ identity_providers:
   oidc:
     hmac_secret: 'my-secure-hmac-secret-key-to-change'
     jwks:
-      - key_id: 'VoucherVault'
+      - key_id: 'authelia'
         algorithm: 'RS256'
         use: 'sig'
         certificate_chain: |
