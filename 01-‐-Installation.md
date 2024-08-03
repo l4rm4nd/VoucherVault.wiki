@@ -45,7 +45,7 @@ Once the container is up and running, you can access the web portal at http://12
 > Otherwise, you will observe CSRF and/or ALLOWED_HOSTS errors.
 
 > [!TIP]
-> Instead of defining sensitive secrets as environment variables directly within the `docker-compose.yml` file, you can make use of a separate `env.example` file. You can find one provided in the `docker` directory of this repository. This way, you do not disclose secrets in the YAML file itself.
+> Instead of defining sensitive secrets as environment variables directly within the `docker-compose.yml` file, you can make use of a separate `env.example` file. You can find an [example file](https://github.com/l4rm4nd/VoucherVault/blob/main/docker/env.example) provided in the `docker` directory of this repository. This way, you do not disclose secrets in the YAML file itself.
 >
 > More information [here](https://docs.docker.com/compose/environment-variables/set-environment-variables/#use-the-env_file-attribute).
 
