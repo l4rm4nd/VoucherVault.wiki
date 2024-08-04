@@ -154,6 +154,8 @@ Just choose this app and click `Install`. Then:
 
 Afterwards, click `apply` to spawn the Docker container. This will download the Docker image and start the container.
 
+Also spawn a separate Redis Docker container.
+
 ## Fix Permission Errors
 
 The container will fail to start due to permission issues. 
