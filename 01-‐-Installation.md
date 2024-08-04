@@ -162,7 +162,7 @@ Also spawn a separate Redis Docker container with the mandatory name `redis`.
 
 > [!WARNING]
 > If you do not name the redis container `redis`, you must define another environment variable in VoucherVault.
-> The env would be named `REDIS_URL` and has the value `redis://<YOUR-REDIS-NAME-ON-UNRAID>:6379/0`.
+> The env would be named `REDIS_URL` and has the value `redis://<YOUR-REDIS-NAME-ON-UNRAID>:6379/0`. Replace `<YOUR-REDIS-NAME-ON-UNRAID>` with your defined redis container name.
 
 ## Fix Permission Errors
 
