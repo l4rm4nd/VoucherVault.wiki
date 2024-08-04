@@ -154,7 +154,15 @@ Just choose this app and click `Install`. Then:
 
 Afterwards, click `apply` to spawn the Docker container. This will download the Docker image and start the container.
 
-Also spawn a separate Redis Docker container with the mandatory name `redis` in LOWERCASE!.
+Also spawn a separate Redis Docker container with the mandatory name `redis`.
+
+![image](https://github.com/user-attachments/assets/c4d48f19-c914-428c-bc1c-5450c4a3b2a8)
+
+![image](https://github.com/user-attachments/assets/b73805ea-b56e-4449-bd7e-fce5d07d6729)
+
+> [!WARNING]
+> If you do not name the redis container `redis`, you must define another environment variable in VoucherVault.
+> The env would be named `REDIS_URL` and has the value `redis://<YOUR-REDIS-NAME-ON-UNRAID>:6379/0`.
 
 ## Fix Permission Errors
 
