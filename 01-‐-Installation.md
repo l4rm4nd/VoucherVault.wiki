@@ -42,7 +42,7 @@ Once the container is up and running, you can access the web portal at http://12
 > [!WARNING]
 > If you access VoucherVault from a different URL than localhost or 127.0.0.1, you must set your FQDN via the env variable `DOMAIN`.
 >
-> Otherwise, you will observe CSRF and/or ALLOWED_HOSTS errors.
+> Otherwise, you will observe CSRF and/or ALLOWED_HOSTS errors (e.g. `bad request (400)`).
 
 > [!TIP]
 > Instead of defining sensitive secrets as environment variables directly within the `docker-compose.yml` file, you can make use of a separate `env.example` file. You can find an [example file](https://github.com/l4rm4nd/VoucherVault/blob/main/docker/env.example) provided in the `docker` directory of this repository. This way, you do not disclose secrets in the YAML file itself.
