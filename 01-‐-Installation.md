@@ -146,6 +146,8 @@ Nonetheless, the template is mostly fine but may be outdated. Keep this in mind.
 
 ![image](https://github.com/user-attachments/assets/04a2791c-d540-43fd-9fe6-d75858c4b390)
 
+## Install VoucherVault
+
 Just choose this app and click `Install`. Then:
 
 1. Define the latest VoucherVault tag at `Repository` (e.g. `1.4.x`).
@@ -154,7 +156,11 @@ Just choose this app and click `Install`. Then:
 
 Afterwards, click `apply` to spawn the Docker container. This will download the Docker image and start the container.
 
+## Install Redis
+
 Also spawn a separate Redis Docker container with the mandatory name `redis`.
+
+There exists an official Redis Community Template App:
 
 ![image](https://github.com/user-attachments/assets/c4d48f19-c914-428c-bc1c-5450c4a3b2a8)
 
