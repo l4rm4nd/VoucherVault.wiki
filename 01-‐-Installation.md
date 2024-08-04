@@ -140,29 +140,31 @@ Please check out the supported environment variables above for more information.
 
 # Unraid Installation
 
-For Unraid users there exists an unofficial community app not provided by me.
-
-Nonetheless, the template is mostly fine but may be outdated. Keep this in mind.
+For Unraid users there exists an unofficial community app provided by ZappyZap.
 
 ![image](https://github.com/user-attachments/assets/04a2791c-d540-43fd-9fe6-d75858c4b390)
 
+If you are looking for an official template, look [here](https://github.com/l4rm4nd/unraid-templates). As the official author, I am planning to publish this template to the Unraid Community Store. Just takes some time, be patient!
+
 ## Install VoucherVault
 
-Just choose this app and click `Install`. Then:
+Choose the Community app provided by ZappyZap and click `Install`. 
+
+Then:
 
 1. Define the latest VoucherVault tag at `Repository` (e.g. `1.4.x`).
 2. Ensure to fill out your UNRAID IP in the `DOMAIN` environment variable.
-3. Verify the database installation dir. Default would be `/mnt/user/appdata/vouchervault/db`.
+3. Verify the database installation dir. Default will be `/mnt/user/appdata/vouchervault/db`.
 
-Afterwards, click `apply` to spawn the Docker container. This will download the Docker image and start the container.
+Afterwards, click `apply` to spawn the Docker container. This will pull the Docker image and start the container.
 
 ### Fix Permission Errors
 
-The container will fail to start due to permission issues. 
+The container will fail to start due to permission issues. That is normal on Unraid OS. 
 
-That is normal on Unraid OS. To fix these permission issues, please adjust your share permissions. 
+To fix these permission issues, you have to adjust your share permissions. 
 
-Log into Unraid, spawn a terminal shell as root and execute this command:
+Log into Unraid, spawn a terminal shell as root via the UI and execute this command:
 
 ````
 chmod -R 777 /mnt/user/appdata/vouchervault
@@ -175,7 +177,7 @@ Then restart the VoucherVault docker container via the UI.
 
 ![image](https://github.com/user-attachments/assets/75740a24-5f74-4b41-87d0-3ea1b74f86eb)
 
-Afterwards, VoucherVault will be available on http://<UNRAID-ID>:8000.
+Afterwards, VoucherVault will be available on `http://<UNRAID-ID>:8000`.
 
 ### Obtain Login Credentials
 
@@ -187,14 +189,16 @@ Just inspect the container logs and you will find them.
 
 ## Install Redis
 
-Also spawn a separate Redis Docker container with the mandatory name `redis`.
+For expiry notifications to work, you must also spawn a Redis container.
 
-There exists an official Redis Community Template App:
+There exists an official Community App for Redis:
 
 ![image](https://github.com/user-attachments/assets/c4d48f19-c914-428c-bc1c-5450c4a3b2a8)
 
-![image](https://github.com/user-attachments/assets/b73805ea-b56e-4449-bd7e-fce5d07d6729)
+The redis container must be named `redis`.
 
 > [!WARNING]
 > If you do not name the redis container `redis`, you must define another environment variable in VoucherVault.
-> The env would be named `REDIS_URL` and has the value `redis://<YOUR-REDIS-NAME-ON-UNRAID>:6379/0`. Replace `<YOUR-REDIS-NAME-ON-UNRAID>` with your defined redis container name.
+> The additional environment variable is called `REDIS_URL` and has the value `redis://<YOUR-REDIS-NAME-ON-UNRAID>:6379/0`. Replace `<YOUR-REDIS-NAME-ON-UNRAID>` with the Redis container name you defined.
+
+![image](https://github.com/user-attachments/assets/b73805ea-b56e-4449-bd7e-fce5d07d6729)
