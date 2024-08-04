@@ -137,3 +137,42 @@ If a reverse proxy is used, you must set:
 - `SECURE_COOKIES` optionally to `True` to get HSTS header enabled as well as the `Secure` cookie flag
 
 Please check out the supported environment variables above for more information.
+
+# Unraid Installation
+
+For Unraid users there exists an unofficial community app not provided by me.
+
+Nonetheless, the template is mostly fine but may be outdated. Keep this in mind.
+
+![image](https://github.com/user-attachments/assets/04a2791c-d540-43fd-9fe6-d75858c4b390)
+
+Just choose this app and click `Install`. Then:
+
+1. Define the latest VoucherVault tag at `Repository` (e.g. `1.4.x`).
+2. Ensure to fill out your UNRAID IP in the `DOMAIN` environment variable.
+3. Verify the database installation dir. Default would be `/mnt/user/appdata/vouchervault/db`.
+
+Afterwards, click `apply` to spawn the Docker container. This will download the Docker image and start the container.
+
+## Fix Permission Errors
+
+The container will fail to start due to permission issues. 
+
+That is normal on Unraid OS. To fix these permission issues, please adjust your share permissions. 
+
+Log into Unraid, spawn a terminal shell as root and execute this command:
+
+````
+chmod -R 777 /mnt/user/appdata/vouchervault
+````
+
+> [!WARNING]
+> Please adjust to your custom share path if changed!
+
+Then restart the VoucherVault docker container via the UI.
+
+![image](https://github.com/user-attachments/assets/75740a24-5f74-4b41-87d0-3ea1b74f86eb)
+
+Afterwards, VoucherVault will be available on http://<UNRAID-ID>:8000.
+
+Enjoy!
