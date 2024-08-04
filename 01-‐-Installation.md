@@ -148,7 +148,7 @@ If you are looking for an official template, look [here](https://github.com/l4rm
 
 ## Install VoucherVault
 
-Choose the Community app provided by ZappyZap and click `Install`. 
+Choose the community app provided by ZappyZap and click `Install`. 
 
 Then:
 
