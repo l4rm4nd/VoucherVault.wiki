@@ -156,21 +156,7 @@ Just choose this app and click `Install`. Then:
 
 Afterwards, click `apply` to spawn the Docker container. This will download the Docker image and start the container.
 
-## Install Redis
-
-Also spawn a separate Redis Docker container with the mandatory name `redis`.
-
-There exists an official Redis Community Template App:
-
-![image](https://github.com/user-attachments/assets/c4d48f19-c914-428c-bc1c-5450c4a3b2a8)
-
-![image](https://github.com/user-attachments/assets/b73805ea-b56e-4449-bd7e-fce5d07d6729)
-
-> [!WARNING]
-> If you do not name the redis container `redis`, you must define another environment variable in VoucherVault.
-> The env would be named `REDIS_URL` and has the value `redis://<YOUR-REDIS-NAME-ON-UNRAID>:6379/0`. Replace `<YOUR-REDIS-NAME-ON-UNRAID>` with your defined redis container name.
-
-## Fix Permission Errors
+### Fix Permission Errors
 
 The container will fail to start due to permission issues. 
 
@@ -191,10 +177,24 @@ Then restart the VoucherVault docker container via the UI.
 
 Afterwards, VoucherVault will be available on http://<UNRAID-ID>:8000.
 
-## Obtain Login Credentials
+### Obtain Login Credentials
 
 The default admin password is auto-generated.
 
 Just inspect the container logs and you will find them.
 
 ![image](https://github.com/user-attachments/assets/5458574b-155f-49c4-a810-87d78e5b9e8b)
+
+## Install Redis
+
+Also spawn a separate Redis Docker container with the mandatory name `redis`.
+
+There exists an official Redis Community Template App:
+
+![image](https://github.com/user-attachments/assets/c4d48f19-c914-428c-bc1c-5450c4a3b2a8)
+
+![image](https://github.com/user-attachments/assets/b73805ea-b56e-4449-bd7e-fce5d07d6729)
+
+> [!WARNING]
+> If you do not name the redis container `redis`, you must define another environment variable in VoucherVault.
+> The env would be named `REDIS_URL` and has the value `redis://<YOUR-REDIS-NAME-ON-UNRAID>:6379/0`. Replace `<YOUR-REDIS-NAME-ON-UNRAID>` with your defined redis container name.
