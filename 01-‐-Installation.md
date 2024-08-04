@@ -162,12 +162,12 @@ Afterwards, click `apply` to spawn the Docker container. This will pull the Dock
 
 The container will fail to start due to permission issues. That is normal on Unraid OS. 
 
-To fix these permission issues, you have to adjust your share permissions. 
+To fix these permission issues, you have to adjust your share permissions and make the `www-data` user with UID/GID 33 an owner. 
 
 Log into Unraid, spawn a terminal shell as root via the UI and execute this command:
 
 ````
-chmod -R 777 /mnt/user/appdata/vouchervault
+chown -R 33:33 /mnt/user/appdata/vouchervault
 ````
 
 > [!WARNING]
