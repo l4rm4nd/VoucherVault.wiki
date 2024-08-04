@@ -177,4 +177,10 @@ Then restart the VoucherVault docker container via the UI.
 
 Afterwards, VoucherVault will be available on http://<UNRAID-ID>:8000.
 
-Enjoy!
+## Obtain Login Credentials
+
+The default admin password is auto-generated.
+
+Just inspect the container logs and you will find them.
+
+![image](https://github.com/user-attachments/assets/5458574b-155f-49c4-a810-87d78e5b9e8b)
