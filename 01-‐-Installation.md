@@ -199,3 +199,6 @@ The redis container must be named `redis-vouchervault`.
 Afterwards, just click `APPLY` to spawn the Redis container.
 
 Now, Redis and VoucherVault will interact with each other and periodic expiry notifications will work.
+
+![image](https://github.com/user-attachments/assets/54ef009e-9bde-4c2f-97fb-560e27ce272a)
+
