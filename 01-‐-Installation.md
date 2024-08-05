@@ -173,7 +173,7 @@ Then restart the VoucherVault docker container via the UI.
 
 ![image](https://github.com/user-attachments/assets/75740a24-5f74-4b41-87d0-3ea1b74f86eb)
 
-Afterwards, VoucherVault will be available on `http://<UNRAID-ID>:8000`.
+Afterwards, VoucherVault will be available on `http://<UNRAID-IP>:8000`.
 
 ### Obtain Login Credentials
 
