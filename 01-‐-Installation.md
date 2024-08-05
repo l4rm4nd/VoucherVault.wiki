@@ -144,6 +144,8 @@ For Unraid users there exists an official community app published by LRVT.
 
 ![image](https://github.com/user-attachments/assets/f9891890-bb5d-4690-ae1e-38b7119be2b3)
 
+The template XML can be found [here](https://github.com/l4rm4nd/unraid-templates/tree/main/vouchervault).
+
 ## Install VoucherVault
 
 Choose the community app provided by LRVT and click `Install`. 
