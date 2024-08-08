@@ -2,6 +2,17 @@ The VoucherVault web application should be self-explanatory.
 
 Nonetheless, we will handle some key aspects in this wiki.
 
+# Internationalization
+
+VoucherVault supports internationalization since v1.5.3. 
+
+Currently, two languages are supported:
+
+- German
+- English
+
+You can toggle between languages in the web application's sidebar.
+
 # The Dashboard
 
 In the left side navigation pane of the web application, you will find a `Dashboard` field.
