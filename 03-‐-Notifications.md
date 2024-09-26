@@ -8,7 +8,7 @@ Browse the VoucherVault web application and login.
 
 Now use the top right user profile section to access the `Notification Settings`.
 
-Here you can configure one or multiple (comma-separated) Apprise URLs.
+Here you can configure one or multiple (comma or newline separated) Apprise URLs.
 
 You can use the `Test` button to test your defined Apprise URLs. If everything works as expected, hit the `Update` button.
 
@@ -18,6 +18,25 @@ You can use the `Test` button to test your defined Apprise URLs. If everything w
 > The Apprise URLs are not displayed again afterwards to protect secrets.
 > 
 > You can click the `Test` button again to ensure notification are still working though.
+
+## Example Apprise URLs
+
+A working Apprise URL for sending out e-mail notifications may look like this:
+
+````
+mailtos://myuser:mypassword@mydomain.tld?smtp=smtp.gmail.com&user=myuser@mydomain.tld&to=recipient@gmail.com
+````
+For everything else, please see the [official documentation by Apprise](https://github.com/caronc/apprise?tab=readme-ov-file#supported-notifications).
+
+You can always test your Apprise URLs via the following way:
+
+````
+# exec into the vouchervault container
+docker exec -it vouchervault bash
+
+# test your apprise url
+apprise --debug -t "Test Message Title" -b "Test Message Body" '<YOUR-APPRISE-URL>'
+````
 
 # Disable Notifications
 
