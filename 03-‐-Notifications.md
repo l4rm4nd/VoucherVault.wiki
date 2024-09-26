@@ -35,7 +35,7 @@ You can always test your Apprise URLs via the following way:
 docker exec -it vouchervault bash
 
 # test your apprise url
-apprise --debug -t "Test Message Title" -b "Test Message Body" '<YOUR-APPRISE-URL>'
+apprise --debug -t 'Test Message Title' -b 'Test Message Body' '<YOUR-APPRISE-URL>'
 ````
 
 # Disable Notifications
