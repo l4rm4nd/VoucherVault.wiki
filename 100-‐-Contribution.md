@@ -12,11 +12,11 @@ I'll then review the PR and likely merge it.
 
 1. Identify the [local name](https://docs.djangoproject.com/en/5.1/topics/i18n/#term-locale-name) of your language to add. For example `it` for Italian.
 2. Add your new language to the `LANGUAGES` variable within the Django settings.py at `myproject/settings.py` (line 191).
-3. Create a new `.po` message file via `django-admin makemessages -l it` where `it` is the local name of your language
-4. Add your translations to the `.po` file. Typically located at `/locale/<locale>/LC_MESSAGES/django.po`. Ensure to translate all relevant keywords.
+3. Create a new `.po` message file via `django-admin makemessages -l it` where `it` is the local name of your language.
+4. Add your translations to the `.po` file. Typically located at `/locale/<locale>/LC_MESSAGES/django.po`. Ensure to translate all relevant strings.
 5. Compile the `.po` to `.mo` via `django-admin compilemessages --locale it`, where `it` is the local name of your newly added language.
-6. Spawn the VoucherVault app via `python3 manage.py runserver --insecure` and validate that all strings are translated correcly. Adjust the `.po` file and recompile to a new `.mo` file if necessary.
-7. If everything is translated, create a PR with your newly added language. Please file in the new directory created at `locale/` with your final `.po` and compiled `.mo` files.
+6. Spawn the VoucherVault app via `python3 manage.py runserver --insecure`. Validate that all strings are translated correcly by choosing your newly added language at the left sidebar. Adjust and recompile the `.po` file if necessary.
+7. If everything is translated, create a PR with your newly added language. Please file in the new directory created at `locale/` with your final `.po` and `.mo` files.
 
 More details here:
 
