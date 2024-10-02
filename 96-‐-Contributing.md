@@ -22,6 +22,29 @@ More details here:
 
 https://docs.djangoproject.com/en/5.1/topics/i18n/translation/#localization-how-to-create-language-files
 
+> [!WARNING]
+> It may be that some keywords such as `voucher`, `giftcard` etc. are not translated everywhere.
+>
+> If so, you can add such missing strings for translation manually to the `.po` file.
+>
+> Typically, the following strings should be added at the end of the `.po` file and translated manually:
+>````
+>msgid "giftcard"
+>msgstr "<YOUR-TRANSLATION>"
+>
+>msgid "loyaltycard"
+>msgstr "<YOUR-TRANSLATION>"
+>
+>msgid "voucher"
+>msgstr "<YOUR-TRANSLATION>"
+>
+>msgid "coupon"
+>msgstr "<YOUR-TRANSLATION>"
+>
+>msgid "Threshold"
+>msgstr "<YOUR-TRANSLATION>"
+>````
+
 # New Features or Code Fixes
 
 If you are a seasoned Django developer, I am happy to review and accept your Pull Request (PR).
