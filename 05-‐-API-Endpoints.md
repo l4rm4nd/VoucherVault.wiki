@@ -4,7 +4,7 @@ Since VoucherVault v1.7 an API endpoint is available at `/en/api/get/stats`.
 
 The endpoint requires Bearer authentication. 
 
-An API token can be created within the Django admin interface.
+An API token must be created within the Django admin interface.
 
 # Usage
 
