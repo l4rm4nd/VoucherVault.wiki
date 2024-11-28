@@ -59,3 +59,29 @@ The JSON API response will look something like this:
   ]
 }
 ````
+
+## Home Assisstant
+
+You can use the sensor rest integration to send an API request.
+
+https://www.home-assistant.io/integrations/rest/
+
+Just add this sensor to your HA `configuration.yaml` and restart HA:
+
+````
+sensor:
+  - platform: rest
+    name: "VoucherVault Stats"
+    resource: "https://voucher.lrvt.de/en/api/get/stats"
+    scan_interval: 1800
+    method: GET
+    headers:
+      Authorization: "Bearer e9c78be1-5c9c-4756-84b8-586286f0decc"
+    value_template: "{{ value_json['item_stats']['total_value'] }}"
+    json_attributes:
+      - item_stats
+      - user_stats
+      - issuer_stats
+````
+
+Afterwards, the new sensor will be available within HA's web dashboard. Just use the `sensor` tile/card.
