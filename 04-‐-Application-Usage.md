@@ -86,3 +86,11 @@ The Django admin panel can be access via `/admin`.
 There, you can access Django's database models and entries. Please refraim from manupulating model entries, expect if you know what you are doing.
 
 Finally, you can adjust the periodic task cronjob for expiry checking to your needs.
+
+## Create API Token
+
+Since VoucherVault v1.7 an API endpoint is available at `/en/api/get/stats`.
+
+The endpoints requires Bearer authentication.
+
+An API token can be created within the Django admin interface.
