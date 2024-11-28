@@ -19,7 +19,9 @@ curl -H "Authorization: Bearer <API-TOKEN>" http://127.0.0.1:8000/en/api/get/sta
 ````
 
 > [!TIP]
-> The API endpoint supports a username filter via ?user=<username>. If none is defined, the API will return stats for all items over all users.
+> The API endpoint supports a username filter via `?user=<username>`. So you can filter stats for specific users only.
+> 
+> If the GET param is not defined, the API will return stats over all users.
 
 > [!WARNING]
 > The API endpoint is provided using `i18n_patterns`. 
