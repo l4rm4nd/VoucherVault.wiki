@@ -301,3 +301,9 @@ Multi-Factor-Authentication (MFA or 2FA) is only available for OIDC SSO.
 You can configure this in your Identity Provider like Authelia or Authentik.
 
 Otherwise, if you use regular authentication via username and password, no MFA/2FA is supported.
+
+# API Authentication
+
+Since VoucherVault v1.7 an API endpoint is available at `/en/api/get/stats`.
+
+The endpoints requires Bearer authentication. An API token can be created within the Django admin interface.
