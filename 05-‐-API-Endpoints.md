@@ -12,7 +12,7 @@ An API token can be created within the Django admin interface.
 2. Browse the `API Settings` area and create a new API token by hitting the `ADD API SETTINGS` button
 3. Make note of the newly created API token
 
-Afterwards, you can use the API token to query the stats endpoint:
+Afterwards, you can use the API token to query the `/en/api/get/stats` endpoint:
 
 ````bash
 curl -H "Authorization: Bearer <API-TOKEN>" http://127.0.0.1:8000/en/api/get/stats
