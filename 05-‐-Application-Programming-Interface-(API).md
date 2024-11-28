@@ -52,7 +52,7 @@ The API repsonse will look something like this:
       "total_value": "195.00"
     },
     {
-      "issuer": "Media Markt\"\"",
+      "issuer": "Media Markt",
       "count": 1,
       "total_value": "122.00"
     }
