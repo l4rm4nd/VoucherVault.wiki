@@ -35,7 +35,7 @@ The JSON API response will look something like this:
     "coupons": 1,
     "loyaltycards": 0,
     "used_items": 0,
-    "unused_items": 3,
+    "available_items": 3,
     "expired_items": 0
   },
   "user_stats": {
@@ -108,7 +108,7 @@ Edit the `services.yaml` configuration file, and add:
             Authorization: Bearer <API-TOKEN>
           mappings:
             - field:
-                item_stats: unused_items
+                item_stats: available_items
               label: Available Items
             - field:
                 item_stats: expired_items
