@@ -85,3 +85,5 @@ sensor:
 ````
 
 Afterwards, the new sensor will be available within HA's web dashboard. Just use the `sensor` tile/card.
+
+It shows the total value as default but you can freely adjust to your needs at `value_template` directive.
