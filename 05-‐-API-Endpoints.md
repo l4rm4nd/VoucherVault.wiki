@@ -82,20 +82,6 @@ sensor:
       - item_stats
       - user_stats
       - issuer_stats
-
-  - platform: template
-    sensors:
-      vouchervault_item_stats:
-        friendly_name: "VoucherVault Item Stats"
-        value_template: "{{ state_attr('sensor.vouchervault_stats', 'item_stats') }}"
-        
-      vouchervault_user_stats:
-        friendly_name: "VoucherVault User Stats"
-        value_template: "{{ state_attr('sensor.vouchervault_stats', 'user_stats') }}"
-        
-      vouchervault_issuer_stats:
-        friendly_name: "VoucherVault Issuer Stats"
-        value_template: "{{ state_attr('sensor.vouchervault_stats', 'issuer_stats') }}"  
 ````
 
 Afterwards, the new sensor will be available within HA's web dashboard. Just use the `sensor` tile/card.
