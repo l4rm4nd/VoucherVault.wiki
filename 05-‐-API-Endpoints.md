@@ -72,7 +72,7 @@ Just add this sensor to your HA `configuration.yaml`, define your API token and 
 sensor:
   - platform: rest
     name: "VoucherVault Stats"
-    resource: "https://voucher.lrvt.de/en/api/get/stats"
+    resource: "https://voucher.example.com/en/api/get/stats"
     scan_interval: 1800
     method: GET
     headers:
@@ -87,3 +87,38 @@ sensor:
 Afterwards, the new sensor will be available within HA's web dashboard. Just use the `sensor` tile/card.
 
 It shows the total value as default but you can freely adjust to your needs at `value_template` directive.
+
+![image](https://github.com/user-attachments/assets/66ff7774-2e0f-46c8-9639-959545885f15)
+
+## Homepage Dashboard
+
+Edit the `services.yaml` configuration file, and add:
+
+````
+    - VoucherVault Stats:
+        href: https://voucher.example.com
+        description: VoucherVault
+        icon: https://raw.githubusercontent.com/l4rm4nd/VoucherVault/main/myapp/static/assets/img/logo.png
+        siteMonitor: https://voucher.example.com
+        widget:
+          type: customapi
+          url: https://voucher.example.com/en/api/get/stats
+          method: GET
+          headers: 
+            Authorization: Bearer <API-TOKEN>
+          mappings:
+            - field:
+                item_stats: unused_items
+              label: Available Items
+            - field:
+                item_stats: expired_items
+              label: Expired Items              
+            - field:
+                item_stats: total_value
+              label: Total Value
+            - field:
+                user_stats: active_users
+              label: Active Users
+````
+
+![image](https://github.com/user-attachments/assets/6c335398-0b18-420a-b039-d29c22f9bf27)
