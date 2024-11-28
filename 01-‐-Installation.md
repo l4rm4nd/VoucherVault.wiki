@@ -152,7 +152,7 @@ Choose the community app provided by LRVT and click `Install`.
 
 Then:
 
-1. Ensure the latest VoucherVault tag is defined at `Repository` (e.g. `1.5.x`).
+1. Ensure the latest VoucherVault tag is defined at `Repository` (e.g. `1.7.x`).
 2. Fill out your UNRAID IP or subdomain in the `DOMAIN` environment variable.
 
 Afterwards, click `APPLY` to spawn the Docker container. This will pull the Docker image and start the container.
