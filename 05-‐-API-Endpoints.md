@@ -9,7 +9,7 @@ An API token must be created within the Django admin interface.
 # Usage
 
 1. Log into the Django admin panel at `/admin`
-2. Browse the `API Settings` area and create a new API token by hitting the `ADD API SETTINGS` button
+2. Browse the `API Settings` area and create a new API token by hitting the `ADD API SETTINGS` button and `Save`
 3. Make note of the newly created API token
 
 Afterwards, you can use the API token to query the `/en/api/get/stats` endpoint:
