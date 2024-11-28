@@ -66,7 +66,7 @@ You can use the sensor rest integration to send an API request.
 
 https://www.home-assistant.io/integrations/rest/
 
-Just add this sensor to your HA `configuration.yaml` and restart HA:
+Just add this sensor to your HA `configuration.yaml`, define your API token and restart HA:
 
 ````
 sensor:
