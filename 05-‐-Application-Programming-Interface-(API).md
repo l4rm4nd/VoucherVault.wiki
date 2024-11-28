@@ -23,7 +23,7 @@ curl -H "Authorization: Bearer <API-TOKEN>" http://127.0.0.1:8000/en/api/get/sta
 > 
 > So it must be prepended with a language code like `en` or `de|fr|it`. Otherwise, you'll receive a 302 redirect.
 
-The API repsonse will look something like this:
+The JSON API response will look something like this:
 
 ````
 {
