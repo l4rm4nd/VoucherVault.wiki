@@ -60,6 +60,8 @@ The JSON API response will look something like this:
 }
 ````
 
+The `issuer_stats` will group items by issuer name and sum-up the value. Only works if you use the exact same issuer name. Otherwise, it is treated as a unique issuer and listed individually.
+
 ## Home Assisstant
 
 You can use the sensor rest integration to send an API request.
