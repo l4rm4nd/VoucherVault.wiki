@@ -18,6 +18,9 @@ Afterwards, you can use the API token to query the `/en/api/get/stats` endpoint:
 curl -H "Authorization: Bearer <API-TOKEN>" http://127.0.0.1:8000/en/api/get/stats
 ````
 
+> [!TIP]
+> The API endpoint supports a username filter via ?user=<username>. If none is defined, the API will return stats for all items over all users.
+
 > [!WARNING]
 > The API endpoint is provided using `i18n_patterns`. 
 > 
@@ -74,7 +77,7 @@ Just add this sensor to your HA `configuration.yaml`, define your API token and 
 sensor:
   - platform: rest
     name: "VoucherVault Stats"
-    resource: "https://voucher.example.com/en/api/get/stats"
+    resource: "https://voucher.example.com/en/api/get/stats?user=admin"
     scan_interval: 1800
     method: GET
     headers:
@@ -108,7 +111,7 @@ Just edit your `services.yaml` configuration file and add the following:
         siteMonitor: https://voucher.example.com
         widget:
           type: customapi
-          url: https://voucher.example.com/en/api/get/stats
+          url: https://voucher.example.com/en/api/get/stats?user=admin
           method: GET
           headers: 
             Authorization: Bearer <API-TOKEN>
