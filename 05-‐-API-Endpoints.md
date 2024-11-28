@@ -94,7 +94,11 @@ It shows the total value as default but you can freely adjust to your needs at `
 
 ## Homepage Dashboard
 
-Edit the `services.yaml` configuration file, and add:
+One of the popular home dashboards is [Homepage](https://github.com/gethomepage/homepage).
+
+Homepage supports custom API requests. 
+
+Just edit your `services.yaml` configuration file and add the following:
 
 ````
     - VoucherVault Stats:
