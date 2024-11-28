@@ -76,7 +76,7 @@ sensor:
     scan_interval: 1800
     method: GET
     headers:
-      Authorization: "Bearer e9c78be1-5c9c-4756-84b8-586286f0decc"
+      Authorization: "Bearer <API-TOKEN>"
     value_template: "{{ value_json['item_stats']['total_value'] }}"
     json_attributes:
       - item_stats
