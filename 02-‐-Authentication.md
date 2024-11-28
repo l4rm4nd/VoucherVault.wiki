@@ -307,3 +307,5 @@ Otherwise, if you use regular authentication via username and password, no MFA/2
 Since VoucherVault v1.7 an API endpoint is available at `/en/api/get/stats`.
 
 The endpoints requires Bearer authentication. An API token can be created within the Django admin interface.
+
+More information within this wiki at [API-Endpoints](https://github.com/l4rm4nd/VoucherVault/wiki/05-%E2%80%90-API-Endpoints).
