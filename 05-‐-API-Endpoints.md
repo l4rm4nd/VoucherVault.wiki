@@ -8,7 +8,7 @@ An API token must be created within the Django admin interface.
 
 # Usage
 
-1. Log into the Django admin panel at `/admin` with your superuser
+1. Log into the Django admin panel at `/admin`
 2. Browse the `API Settings` area and create a new API token by hitting the `ADD API SETTINGS` button
 3. Make note of the newly created API token
 
