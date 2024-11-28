@@ -6,13 +6,15 @@ The endpoint requires Bearer authentication.
 
 An API token must be created within the Django admin interface.
 
-# Usage
+# Create API Token
 
 1. Log into the Django admin panel at `/admin`
 2. Browse the `API Settings` area and create a new API token by hitting the `ADD API SETTINGS` button and `Save`
 3. Make note of the newly created API token
 
-Afterwards, you can use the API token to query the `/en/api/get/stats` endpoint:
+# Usage
+
+You can use the API token to query the `/en/api/get/stats` endpoint:
 
 ````bash
 curl -H "Authorization: Bearer <API-TOKEN>" http://127.0.0.1:8000/en/api/get/stats
@@ -66,6 +68,10 @@ The JSON API response will look something like this:
 ````
 
 The `issuer_stats` will group items by issuer name and sum-up the value. Only works if you use the exact same issuer name. Otherwise, it is treated as a unique issuer and listed individually.
+
+# Widgets and Dashboards
+
+You may use the API to display stats of VoucherVault within another application.
 
 ## Home Assisstant
 
