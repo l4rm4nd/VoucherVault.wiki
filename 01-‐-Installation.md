@@ -30,8 +30,8 @@ To spawn VoucherVault, follow these steps:
 # create volume dir for persisted container data
 mkdir -p ./volume-data/database
 
-# adjust permissions
-sudo chown -R www-data:www-data volume-data/*
+# adjust ownership to www-data
+sudo chown -R 33:33 volume-data/*
 
 # spawn the container stack
 docker compose -f docker-compose-sqlite.yml up
