@@ -35,6 +35,9 @@ You will find the backup files within the Docker bind mount volume dir `./volume
 
 ## Import data
 ````
+# exec into a new vouchervault container
+docker exec -it vouchervault-new bash
+
 # import old backup outfiles into new database
 python manage.py loaddata database/backup_db_table_groups.json
 python manage.py loaddata database/backup_db_table_users.json
