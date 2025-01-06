@@ -35,6 +35,8 @@ You will find the backup files within the Docker bind mount volume dir `./volume
 
 ## Import data
 ````
+# spawn a new vouchervault instance and copy export files to the new database bind mount volume; then
+
 # exec into a new vouchervault container
 docker exec -it vouchervault-new bash
 
