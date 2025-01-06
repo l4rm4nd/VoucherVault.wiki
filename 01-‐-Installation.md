@@ -112,7 +112,7 @@ Within this directory on your server, you will find:
 
 ## Permissions
 
-The container runs as low-privileged `www-data` user. 
+The container runs as low-privileged `www-data` user with UID/GID `33`. 
 
 Therefore, you have to ensure proper permissions for the persistent database bind mount volume.
 
@@ -121,10 +121,10 @@ Otherwise, you will get the following errors:
 - `sqlite3.OperationalError: unable to open database file`
 - `django.db.utils.OperationalError: unable to open database file`
 
-The following command may fix permission issues:
+The following command should fix permission issues:
 
 ````bash
-sudo chown -R www-data:www-data ./volume-data/*
+sudo chown -R 33:33 ./volume-data/*
 ````
 
 # Reverse Proxy
