@@ -16,7 +16,7 @@ Therefore, by backing up this bind mount volume, all application data is saved.
 
 You can also dump the database content manually using Django's `manage.py`. 
 
-This may help if something bricks and you have to re-import your application data into a freshly spawned VoucherVault container.
+This may help if something bricks and you have to re-import your application data into a freshly spawned VoucherVault container. Alternatively, if you switch database types and want to move your data to a new instance.
 
 Proceed as follows:
 
@@ -25,7 +25,7 @@ Proceed as follows:
 # exec into the vouchervault container
 docker exec -it vouchervault bash
 
-# export sqlite3 database tables into outfile
+# export database tables into outfile
 python manage.py dumpdata auth.group > database/backup_db_table_groups.json
 python manage.py dumpdata auth.user > database/backup_db_table_users.json
 python manage.py dumpdata myapp.item > database/backup_db_table_items.json
@@ -35,7 +35,7 @@ You will find the backup files within the Docker bind mount volume dir `./volume
 
 ## Import data
 ````
-# import old backup outfiles into sqlite3
+# import old backup outfiles into new database
 python manage.py loaddata database/backup_db_table_groups.json
 python manage.py loaddata database/backup_db_table_users.json
 python manage.py loaddata database/backup_db_table_items.json
