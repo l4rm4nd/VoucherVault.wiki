@@ -47,3 +47,7 @@ python manage.py loaddata database/backup_db_table_users.json
 python manage.py loaddata database/backup_db_table_items.json
 python manage.py loaddata database/backup_db_table_transactions.json
 ````
+Afterwards you can authenticate with your previous user accounts at the new VoucherVault instance. All previous application data will be available again.
+
+>[!WARNING]
+> Ensure to transfer the `./database/uploads/` bind mount volume from the old instance to the new instance too. A simple copy operation does the job. This folder contains all user file uploads.
