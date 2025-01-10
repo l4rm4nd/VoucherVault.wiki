@@ -47,6 +47,23 @@ Some cool features:
 > [!CAUTION]
 > Samsung smartphones using chrome-based browsers (Google Chrome, Samsung Browser, Opera) are known to have issues with `getUserMedia()` and selecting a rear camera with auto-focus support (see [this](https://github.com/w3c/mediacapture-extensions/issues/20)). Often, a wide-angle rear camera is selected that cannot autofocus and therefore fails to scan small QR/EAN13/BAR codes close to the camera. If you use such a device + browser and scanning often fails, please use a different mobile browser like FireFox. This is currently a wont-fix issue.
 
+## Supported Code Types
+
+* QR Code (treepoem: qrcode)
+* EAN-13 (treepoem: ean13)
+* EAN-8 (treepoem: ean8)
+* Code 128 (treepoem: code128)
+* Code 39 (treepoem: code39)
+* UPC-A (treepoem: upca)
+* UPC-E (treepoem: upce)
+* ISBN-13 (treepoem: isbn13)
+* ISBN-10 (treepoem: isbn10)
+* ISSN (treepoem: issn)
+* PDF417 (treepoem: pdf417)
+* Data Matrix (treepoem: datamatrix)
+* Aztec (treepoem: aztec)
+* MaxiCode (treepoem: maxicode)
+
 # Inspecting an Item
 
 Just browse the Inventory application area and click a specific item.
