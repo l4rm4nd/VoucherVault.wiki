@@ -35,17 +35,17 @@ Click it and you can create a new item.
 
 Some cool features:
 
-- The redeem code input field can be filled out manually by typing or by using your webcam/smartphone camera. Just tap the camera icon, wait until it blinks in red color and scan the QR/EAN13 code. Once the QR/EAN13 code was read successfully, the camera icon stops blinking and the redeem input field is filled out with the scanned QR/EAN13 code.
+- The redeem code input field can be filled out manually by typing or by using your webcam/smartphone camera. Just tap the camera icon, wait until it blinks in red color and scan your code. Once the code was read successfully, the camera icon stops blinking and the redeem input field is filled out with the scanned QR/EAN13/BAR code. Also, if possible, the correct code type is auto-selected for you.
 - The upload function allows you to upload an image (jpg, jpeg, png) or PDF (pdf) file into VoucherVault. Therefore, you can make a screenshot of your physical voucher, coupon, loyalty or giftcard and store it securely within VoucherVault.
 - If you choose the item type `Coupon`, you can toggle the `Value` input field from a monetary value to percentage. This is for example helpful, if the coupon itself has no specific monetary value but provides a % discount. Just click the small button and it will switch from money to percent.
 
 > [!WARNING]
-> The QR/EAN13 code scanning by camera does only work if VoucherVault is run behind a reverse proxy with TLS or accessed via 127.0.0.1 or localhost. The browser feature [getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) used by the ZXing JavaScript library requires a secure context (HTTPS). Furthermore, you are tasked to approve camera access for the first time using the camera scan feature.
+> The code scanning by camera does only work if VoucherVault is run behind a reverse proxy with TLS or accessed via 127.0.0.1 or localhost. The browser feature [getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) used by the ZXing JavaScript library requires a secure context (HTTPS). Furthermore, you are tasked to approve camera access for the first time using the camera scan feature.
 >
-> Whether scanning works, depends on your camera in use. Quality, focus, brightness and QR/EAN13 code readability are important factors.
+> Whether scanning works, depends on your camera in use. Quality, focus, brightness and code readability are important factors.
 
 > [!CAUTION]
-> Samsung smartphones using chrome-based browsers (Google Chrome, Samsung Browser, Opera) are known to have issues with `getUserMedia()` and selecting a rear camera with auto-focus support (see [this](https://github.com/w3c/mediacapture-extensions/issues/20)). Often, a wide-angle rear camera is selected that cannot autofocus and therefore fails to scan small QR/EAN13 codes close to the camera. If you use such a device + browser and scanning often fails, please use a different mobile browser like FireFox. This is currently a wont-fix issue.
+> Samsung smartphones using chrome-based browsers (Google Chrome, Samsung Browser, Opera) are known to have issues with `getUserMedia()` and selecting a rear camera with auto-focus support (see [this](https://github.com/w3c/mediacapture-extensions/issues/20)). Often, a wide-angle rear camera is selected that cannot autofocus and therefore fails to scan small QR/EAN13/BAR codes close to the camera. If you use such a device + browser and scanning often fails, please use a different mobile browser like FireFox. This is currently a wont-fix issue.
 
 # Inspecting an Item
 
