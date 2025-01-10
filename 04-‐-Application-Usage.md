@@ -6,10 +6,12 @@ Nonetheless, we will handle some key aspects in this wiki.
 
 VoucherVault supports internationalization since v1.5.3. 
 
-Currently, two languages are supported:
+Currently, these languages are supported:
 
 - German
 - English
+- French
+- Italian
 
 You can toggle between languages in the web application's sidebar.
 
