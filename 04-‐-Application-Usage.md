@@ -81,7 +81,7 @@ This view will:
 
 # Sharing an Item
 
-See https://github.com/l4rm4nd/VoucherVault/issues/26
+See this [feature description](https://github.com/l4rm4nd/VoucherVault/issues/26)
 
 Sharing should be self-explanatory. Basically, you can share your items with other user accounts on VoucherVault. A shared item will be read-only to the users it was shared to. This was a design decision to maintain security and privacy. Only an item owner posesses full item rights like read/write/delete.
 
