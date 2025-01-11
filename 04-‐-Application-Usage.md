@@ -83,9 +83,15 @@ This view will:
 
 See this [feature description](https://github.com/l4rm4nd/VoucherVault/issues/26).
 
-Sharing should be self-explanatory. Basically, you can share your items with other user accounts on VoucherVault. A shared item will be read-only to the users it was shared to. This was a design decision to maintain security and privacy. Only an item owner posesses full item rights like read/write/delete.
+Sharing should be self-explanatory. Basically, you can share your items with other user accounts on VoucherVault. 
 
-An item's transaction history is only available to an item's owner. Otherwise hidden.
+A shared item will be read-only to the users it was shared to. This was a design decision to maintain security and privacy. Only an item owner posesses full item rights like read/write/delete. Therefore, an item's transaction history is only available to an item's owner too. Otherwise hidden.
+
+Shared items live in their own application area (sharing center). However, it's possible to filter for them in the inventory too as owner.
+
+If you want to remove sharing of an item, just inspect the item details and remove it. Be aware that other users may have made copies of your shared item, such as screenshots, manually written down elsewhere etc. Also, in case you shared a redeemable item, it may already be fully redeemed by the other party.
+
+Take care when sharing things!
 
 # Switching Themes
 
