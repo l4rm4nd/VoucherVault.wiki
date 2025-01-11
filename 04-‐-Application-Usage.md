@@ -38,6 +38,7 @@ Click it and you can create a new item.
 Some cool features:
 
 - The redeem code input field can be filled out manually by typing; or by using your webcam/smartphone camera. Just tap the camera icon, wait until it blinks red and scan your code. Once a code is detected, the camera icon stops blinking and the redeem code input field is filled out with the code. Also, if possible, the detected code type is auto-selected.
+  - With VoucherVault v1.10.0 you can now select the camera device during scanning.
 - The upload function allows you to upload an image (jpg, jpeg, png) or PDF (pdf) file into VoucherVault. Therefore, you can make a screenshot of your physical voucher, coupon, loyalty or giftcard and store it securely within VoucherVault.
 - If you choose the item type `Coupon`, you can toggle the `Value` input field from a monetary value to percentage. This is for example helpful, if the coupon itself has no specific monetary value but provides a % discount. Just click the small button and it will switch from money to percent.
 
