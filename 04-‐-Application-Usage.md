@@ -79,6 +79,14 @@ This view will:
 - Allow you to mark the item as used. This will define the item's value to 0 and mark it as used.
 - Allow you to add a redemption to the transaction history if the item's type is giftcard. Just provide a small description about the redemption and the amount you have redeemed from the giftcard. This will add the new entry to the transaction history and subtract the redeemed value from the remaining item value. Made a mistake during submission? No issue, just delete the individual transaction history entry.
 
+# Sharing an Item
+
+See https://github.com/l4rm4nd/VoucherVault/issues/26
+
+Sharing should be self-explanatory. Basically, you can share your items with other user accounts on VoucherVault. A shared item will be read-only to the users it was shared to. This was a design decision to maintain security and privacy. Only an item owner posesses full item rights like read/write/delete.
+
+An item's transaction history is only available to an item's owner. Otherwise hidden.
+
 # Switching Themes
 
 Via the sun icon in the header of the web application, you can toggle between light and dark theme.
