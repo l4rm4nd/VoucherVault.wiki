@@ -118,7 +118,7 @@ Just edit your `services.yaml` configuration file and add the following:
     - VoucherVault Stats:
         href: https://voucher.example.com
         description: VoucherVault
-        icon: https://raw.githubusercontent.com/l4rm4nd/VoucherVault/main/myapp/static/assets/img/logo.png
+        icon: vouchervault.svg
         siteMonitor: https://voucher.example.com
         widget:
           type: customapi
