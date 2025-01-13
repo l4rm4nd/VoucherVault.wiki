@@ -131,8 +131,8 @@ Just edit your `services.yaml` configuration file and add the following:
                 item_stats: available_items
               label: Available Items
             - field:
-                item_stats: expired_items
-              label: Expired Items              
+                item_stats: soon_expiring_items
+              label: Soon Expiring Items              
             - field:
                 item_stats: total_value
               label: Total Value
