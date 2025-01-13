@@ -70,6 +70,8 @@ The JSON API response will look something like this:
 
 The `issuer_stats` will group items by issuer name and sum-up the value. Only works if you use the exact same issuer name. Otherwise, it is treated as a unique issuer and listed individually.
 
+The `soon_expiring_items` is based on the environment variable `EXPIRY_THRESHOLD_DAYS` or if unset `30` days.
+
 # Widgets and Dashboards
 
 You may use the API to display stats of VoucherVault within another application.
