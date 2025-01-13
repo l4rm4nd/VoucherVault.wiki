@@ -43,7 +43,8 @@ The JSON API response will look something like this:
     "loyaltycards": 0,
     "used_items": 0,
     "available_items": 3,
-    "expired_items": 0
+    "expired_items": 0,
+    "soon_expiring_items": 1
   },
   "user_stats": {
     "total_users": 1,
