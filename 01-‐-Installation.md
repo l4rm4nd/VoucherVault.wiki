@@ -8,7 +8,7 @@ VoucherVault follows the [Conventional Commits](https://www.conventionalcommits.
 
 Therefore, you will find `patch`, `minor` and `major` release version tags on DockerHub.
 
-No one stops you from using the `latest` image tag but I recommend pinning a minor version series tag such as `1.9.x`. This is safer for automatic upgrades and you still get recent patches as well as bug fixes. 
+No one stops you from using the `latest` image tag but I recommend pinning a minor version series tag such as `1.11.x`. This is safer for automatic upgrades and you still get recent patches as well as bug fixes. 
 
 In short:
 
@@ -65,7 +65,7 @@ The VoucherVault container takes various environment variables:
 
 | Variable                         | Description                                                                                                     | Default                    | Optional/Mandatory  |
 |----------------------------------|-----------------------------------------------------------------------------------------------------------------|----------------------------|---------------------|
-| `DOMAIN`                         | Your Fully Qualified Domain Name (FQDN) or IP address. Used to define `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` for the Django framework. | `localhost` | Mandatory           |
+| `DOMAIN`                         | Your Fully Qualified Domain Name (FQDN) or IP address. Used to define `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` for the Django framework. May define multiple domains by comma-separating them. | `localhost` | Mandatory           |
 | `SECURE_COOKIES`                 | Set to `True` if you use a reverse proxy with TLS. Enables the `secure` cookie flag and `HSTS` HTTP response header. | `False`               | Optional            |
 | `SESSION_EXPIRE_AT_BROWSER_CLOSE`| Set to `False` if you want to keep sessions valid after browser close.                                          | `True`                    | Optional (available since v1.8.0)           |
 | `SESSION_COOKIE_AGE`             | Define the maximum cookie age in minutes.                                                                       | `30`                       | Optional (available since v1.8.0)           |
