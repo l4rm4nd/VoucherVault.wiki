@@ -50,6 +50,12 @@ Then hit the button `Update`. Notifications are disabled now.
 
 # Adjust Expiry Check Interval
 
+## VoucherVault >= 1.12.0
+
+The expiry check runs daily. DO NOT CHANGE!
+
+## VoucherVault < 1.12.0
+
 The interval, how often items are checked against a potential expiry, is pre-defined (every Monday at 9AM) in the Django admin area. 
 
 Here, we are utilizing Django-Celery-Beat + a Redis instance for periodic task execution. 
