@@ -52,7 +52,11 @@ Then hit the button `Update`. Notifications are disabled now.
 
 ## VoucherVault >= 1.12.0
 
-The expiry check runs daily. DO NOT CHANGE!
+The expiry check runs daily at 9 AM.
+
+You are allowed to adjust the time an expiry check is run. However, please leave the crontab schedule on a daily run.
+
+If you want to adjust the time the cronjob runs, please head over to the admin area at `Periodic Tasks` > `Periodic Expiry Check` > `Crontab Schedule` > `Edit` and adjust it. You must authenticate as superuser (default `admin` user).
 
 ## VoucherVault < 1.12.0
 
