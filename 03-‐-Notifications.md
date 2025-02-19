@@ -78,4 +78,4 @@ You can adjust the threshold by modifying the Docker container's environment var
 
 Expiry notifications are sent out only once. The trigger is based on the `EXPIRY_THRESHOLD_DAYS` environment variable. So if an item falls within this time frame, a notification is sent out using Apprise once.
 
-Additionally, there will be a final reminder notification shortly before an item expires (default 7 days before expiry). You can configure this behavior via the environment variable `EXPIRY_LAST_NOTIFICATION_DAYS`. This notification is also sent out once and acts as a last chance/reminder to redeem your item(s).
+Additionally, there will be a final reminder notification shortly before an item expires (default 7 days before expiry). You can configure this behavior via the environment variable `EXPIRY_LAST_NOTIFICATION_DAYS`. This notification is also sent out once and acts as a last chance reminder to redeem your item(s).
