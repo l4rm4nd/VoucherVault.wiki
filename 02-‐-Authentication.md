@@ -93,7 +93,8 @@ The OIDC setup was tested against Authentik IdP:
    1.   Choose client type `confident`
    1.   Choose client id `vauchervault`
    1.   Add the redirect url `https://<FQDN>/oidc/callback/`. Replace `<FQDN>` with your VoucherVault instance's domain name.
-   1.   Select Authentik's self-signed certificate as signing key, if you want to use `RSA256`. If you leave the signing key field empty, the algorithm `HS256` is used instead. Your selection must be reflected later in the `OIDC_RP_SIGN_ALGO` environment variable of the `docker-compose.yml` file. If `RSA256` was chosen, you must either define `OIDC_RP_IDP_SIGN_KEY` or `OIDC_OP_JWKS_ENDPOINT` as environment variable. I recommend using RS256 and setting the JKWS URL as env.
+   1.   Select Authentik's self-signed certificate as signing key (!! 
+not encryption key!!) , if you want to use `RSA256`. If you leave the signing key field empty, the algorithm `HS256` is used instead. Your selection must be reflected later in the `OIDC_RP_SIGN_ALGO` environment variable of the `docker-compose.yml` file. If `RSA256` was chosen, you must either define `OIDC_RP_IDP_SIGN_KEY` or `OIDC_OP_JWKS_ENDPOINT` as environment variable. I recommend using RS256 and setting the JKWS URL as env.
 1. Make note of the client id and client secret; reflect those in the VoucherVault compose env variables
 1. Safe the Provider
 
