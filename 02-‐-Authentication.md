@@ -295,6 +295,35 @@ Afterwards, please restart the VoucherVault container to enable the new OIDC aut
 
 Enjoy using OIDC SSO!
 
+## Azure / Entra AD
+
+For those who are interested in setting up OIDC with Azure:
+
+Create a new "Web" app registration with `https://<FDQN>/oidc/callback/` as redirect URL. After the app is created, copy the application (client) ID and generate a client secret.
+
+The VoucherVault environment variables look like this:
+```
+# ------- Azure OIDC AUTH --------
+# Set to 'True' to enable OIDC authentication
+- OIDC_ENABLED=True
+# Set to 'True' to allow the creation of new users through OIDC
+- OIDC_CREATE_USER=True
+# The signing algorithm used by the OIDC provider (e.g., RS256, HS256)
+- OIDC_RP_SIGN_ALGO=RS256
+# URL of the JWKS endpoint for the OIDC provider
+- OIDC_OP_JWKS_ENDPOINT=https://login.microsoftonline.com/common/discovery/v2.0/keys
+# Client ID for your OIDC RP
+- OIDC_RP_CLIENT_ID=<CLIENT-ID>
+# Client secret for your OIDC RP
+- OIDC_RP_CLIENT_SECRET=<CLIENT-SECRET>
+# Authorization endpoint URL of the OIDC provider
+- OIDC_OP_AUTHORIZATION_ENDPOINT=https://login.microsoftonline.com/<TENANT-ID>/oauth2/v2.0/authorize
+# Token endpoint URL of the OIDC provider
+- OIDC_OP_TOKEN_ENDPOINT=https://login.microsoftonline.com/<TENANT-ID>/oauth2/v2.0/token
+# User info endpoint URL of the OIDC provider
+- OIDC_OP_USER_ENDPOINT=https://graph.microsoft.com/oidc/userinfo
+```
+
 # 2FA Authentication
 
 Multi-Factor-Authentication (MFA or 2FA) is only available for OIDC SSO.
