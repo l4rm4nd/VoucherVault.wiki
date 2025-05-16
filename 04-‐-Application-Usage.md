@@ -90,7 +90,7 @@ A shared item will be read-only to the users it was shared to. This was a design
 
 Shared items live in their own application area (sharing center). However, it's possible to filter for them in the inventory too as owner.
 
-If you want to remove sharing of an item, just inspect the item details and remove it. Be aware that other users may have made copies of your shared item, such as screenshots, manually written down elsewhere etc. Also, in case you shared a redeemable item, it may already be fully redeemed by the other party.
+If you want to remove sharing of an item, just inspect the item details and remove it. Be aware that other users may have made copies of your shared item, such as screenshots, downloaded belonging files or have manually written down sensitive infos elsewhere etc. Also, in case you shared a redeemable item, it may already be fully redeemed by the other party.
 
 Take care when sharing things!
 
