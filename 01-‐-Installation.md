@@ -8,7 +8,7 @@ VoucherVault follows the [Conventional Commits](https://www.conventionalcommits.
 
 Therefore, you will find `patch`, `minor` and `major` release version tags on DockerHub.
 
-No one stops you from using the `latest` image tag but I recommend pinning a minor version series tag such as `1.17.x`. This is safer for automatic upgrades and you still get recent patches as well as bug fixes. 
+No one stops you from using the `latest` image tag but I recommend pinning a minor version series tag such as `1.19.x`. This is safer for automatic upgrades and you still get recent patches as well as bug fixes. 
 
 In short:
 
