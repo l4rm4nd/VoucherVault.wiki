@@ -41,6 +41,7 @@ Some cool features:
   - With VoucherVault v1.10.0 you can now select the camera device during scanning.
 - The upload function allows you to upload an image (jpg, jpeg, png) or PDF (pdf) file into VoucherVault. Therefore, you can make a screenshot of your physical voucher, coupon, loyalty or giftcard and store it securely within VoucherVault.
 - If you choose the item type `Coupon`, you can toggle the `Value` input field from a monetary value to percentage or (since 1.18.0) to multiplier. This is for example helpful, if the coupon itself has no specific monetary value but provides a % discount or a multiplier on payback/reward points. Just click the small button and it will switch the value types.
+- You can freely chose a tile color. Be smart and choose one that fits your selected theme (dark/light).
 
 > [!WARNING]
 > The code scanning by camera does only work if VoucherVault is run behind a reverse proxy with TLS or accessed via 127.0.0.1 or localhost. The browser feature [getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia) used by the ZXing JavaScript library requires a secure context (HTTPS). Furthermore, you are tasked to approve camera access for the first time using the camera scan feature.
@@ -84,9 +85,9 @@ This view will:
 
 Sharing should be self-explanatory. Basically, you can share your items with other user accounts on VoucherVault. 
 
-A shared item will be read-only to the users it was shared to. This was a design decision to maintain security and privacy. Only an item owner posesses full item rights like read/write/delete. Therefore, an item's transaction history is only available to an item's owner too. Otherwise hidden.
+A shared item will be read-only to the users it was shared to. This was a design decision to maintain security and privacy. Only an item owner posesses full item rights like read/write/delete/mark-as-used etc. Therefore, an item's transaction history is only available to an item's owner too. Otherwise hidden.
 
-Shared items can be found in the sharing center or inventory view.
+Shared items can be found in the sharing center or inventory view. If you have received a shared item, it must be non-used and non-expired to be visible.
 
 If you want to remove sharing of an item, just inspect the item details and remove it. Be aware that other users may have made copies of your shared item, such as screenshots, downloaded belonging files or have manually written down sensitive infos elsewhere etc. Also, in case you shared a redeemable item, it may already be fully redeemed by the other party. Take care when sharing things!
 
@@ -105,7 +106,7 @@ Via the top right profile icon you can access your user-related settings.
 This area allows you to:
 
 - Change your current user password to a new one
-- Adjust display preferences for the inventory view
+- Adjust display preferences for the inventory/sharing view
 - Configure Apprise URLs for expiry notifications
 - Logout from the VoucherVault application and terminate your user session
 - If you are a superuser, you will also find a link to the admin panel
