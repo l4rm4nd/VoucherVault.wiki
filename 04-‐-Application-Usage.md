@@ -105,6 +105,7 @@ Via the top right profile icon you can access your user-related settings.
 This area allows you to:
 
 - Change your current user password to a new one
+- Adjust display preferences for the inventory view
 - Configure Apprise URLs for expiry notifications
 - Logout from the VoucherVault application and terminate your user session
 - If you are a superuser, you will also find a link to the admin panel
