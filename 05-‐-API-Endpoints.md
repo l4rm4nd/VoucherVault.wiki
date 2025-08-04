@@ -35,34 +35,62 @@ The JSON API response will look something like this:
 ````
 {
   "item_stats": {
-    "total_items": 3,
-    "total_value": "317.00",
+    "total_items": 2,
+    "total_value": "87.50",
     "vouchers": 1,
     "giftcards": 1,
-    "coupons": 1,
+    "coupons": 0,
     "loyaltycards": 0,
-    "used_items": 0,
-    "available_items": 3,
+    "used_items": 1,
+    "available_items": 1,
     "expired_items": 0,
-    "soon_expiring_items": 1
+    "soon_expiring_items": 0
   },
   "user_stats": {
-    "total_users": 1,
-    "active_users": 1,
+    "total_users": 2,
+    "active_users": 2,
     "disabled_users": 0,
     "superusers": 1,
-    "staff_members": 1
+    "staff_members": 2
   },
   "issuer_stats": [
     {
-      "issuer": "Amazon",
-      "count": 2,
-      "total_value": "195.00"
+      "issuer": "Spotify",
+      "count": 1,
+      "total_value": "50.00"
     },
     {
-      "issuer": "Media Markt",
+      "issuer": "Netflix",
       "count": 1,
-      "total_value": "122.00"
+      "total_value": "37.50"
+    }
+  ],
+  "item_details": [
+    {
+      "id": "bb24d5e3-86f6-4f4a-a3f4-cc6f19cbdd73",
+      "type": "giftcard",
+      "name": "Spotify 50",
+      "issuer": "Spotify",
+      "value": "50.00",
+      "value_type": "money",
+      "issue_date": "2025-01-15",
+      "expiry_date": "2026-01-15",
+      "description": "Premium Music",
+      "is_used": false,
+      "user__username": "user1"
+    },
+    {
+      "id": "a27d9e3c-1bc1-4269-93f3-1db6aef2f14c",
+      "type": "voucher",
+      "name": "Netflix Voucher",
+      "issuer": "Netflix",
+      "value": "37.50",
+      "value_type": "money",
+      "issue_date": "2024-12-01",
+      "expiry_date": "2025-12-01",
+      "description": "1-month subscription",
+      "is_used": true,
+      "user__username": "user2"
     }
   ]
 }
