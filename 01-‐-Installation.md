@@ -210,3 +210,18 @@ Now, Redis and VoucherVault will interact with each other and periodic expiry no
 
 ![image](https://github.com/user-attachments/assets/54ef009e-9bde-4c2f-97fb-560e27ce272a)
 
+# Troubleshooting
+
+## Container Error Logging
+
+You may find helpful error messages in the container logs:
+
+````
+docker compose logs -f
+````
+
+## Enabling Django Debug Mode
+
+You can use the environment variable `DEBUG` and set it to `True`.
+
+This way, if the Django web application is browsable, you will receive helpful debug messages in the browser in case something goes wrong.
