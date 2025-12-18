@@ -15,7 +15,7 @@ You can use the `Test` button to test your defined Apprise URLs. If everything w
 ![image](https://github.com/user-attachments/assets/bffe48eb-4c20-4d58-a2a2-df99b78895e0)
 
 > [!CAUTION]
-> As multiple Apprise URLs are defined using a `,` your URL inputs like username and password should not contain commata.
+> As multiple Apprise URLs are defined using a `,` your URL inputs like username and password should not contain commas.
 >
 > Additionally, please be aware that some special characters may brick the parsing logic. You'll need to HTML-encode these key characters yourself beforehand. See [Apprise Troubleshooting](https://github.com/caronc/apprise/wiki/Troubleshooting#special-characters-and-url-conflicts).
 
