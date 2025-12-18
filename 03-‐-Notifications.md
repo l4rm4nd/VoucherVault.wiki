@@ -15,9 +15,9 @@ You can use the `Test` button to test your defined Apprise URLs. If everything w
 ![image](https://github.com/user-attachments/assets/bffe48eb-4c20-4d58-a2a2-df99b78895e0)
 
 > [!CAUTION]
-> As multiple Apprise URLs are defined using a `,` your SMTP password should not contain commata.
+> As multiple Apprise URLs are defined using a `,` your URL inputs like username and password should not contain commata.
 >
-> Additionally, please be aware that some special characters may brick the parsing logic. For example HTTP key characters like `?` or `%` or `&`. You'll need to HTML-encode these key characters yourself beforehand - or just use a simpler password with no such key characters.
+> Additionally, please be aware that some special characters may brick the parsing logic. You'll need to HTML-encode these key characters yourself beforehand. See [Apprise Troubleshooting](https://github.com/caronc/apprise/wiki/Troubleshooting#special-characters-and-url-conflicts).
 
 
 > [!WARNING]
