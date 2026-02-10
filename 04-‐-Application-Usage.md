@@ -2,6 +2,18 @@ The VoucherVault web application should be self-explanatory.
 
 Nonetheless, we will handle some key aspects in this wiki.
 
+# Caching
+
+Since VoucherVault v1.25.0, PWA with manual offline caching is supported.
+
+The web application can be installed as PWA on desktop and mobile clients.
+
+A new cache button is available in the left-side menu. Once clicked, the most important data of VoucherVault is cached for 48h and a timer is showing the remaining cache validity. 
+
+Then, if you access VoucherVault and have no access to the backend servers, the data will be pulled from cache if available and still valid. This allows you to access your VoucherVault items even without an internet connection.
+
+A manual cache trigger was chosen as cached data bypasses authentication. As VoucherVault potentially holds sensitive voucher, giftcards and other stuff with monetary value, automatic caching with unlimited validity would have not been a great choice regarding security and privacy. So you will have to cache manually :)
+
 # Internationalization
 
 VoucherVault supports internationalization since v1.5.3. 
