@@ -12,7 +12,11 @@ A new cache button is available in the left-side menu. Once clicked, the most im
 
 Then, if you access VoucherVault and have no access to the backend servers, the data will be pulled from cache if available and still valid. This allows you to access your VoucherVault items even without an internet connection.
 
-A manual cache trigger was chosen as cached data bypasses authentication. As VoucherVault potentially holds sensitive voucher, giftcards and other stuff with monetary value, automatic caching with unlimited validity would have not been a great choice regarding security and privacy. So you will have to cache manually :)
+> [!CAUTION]
+> Data modification or creation of new items is not supported due to complexity.
+
+> [!NOTE]
+> A manual cache trigger was chosen over automatic caching, as caching bypasses authentication. As VoucherVault potentially holds sensitive vouchers, giftcards and other items with monetary value, automatic caching with unlimited validity would have not been a great choice regarding security and privacy. So you will have to cache manually :)
 
 # Internationalization
 
