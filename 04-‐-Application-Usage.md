@@ -2,22 +2,21 @@ The VoucherVault web application should be self-explanatory.
 
 Nonetheless, we will handle some key aspects in this wiki.
 
-# Caching
+# Caching / Offline Mode
 
-Since VoucherVault v1.25.0, PWA with manual offline caching is supported.
+Since VoucherVault v1.25.0, the web application can be installed as PWA on desktop and mobile clients.
 
-The web application can be installed as PWA on desktop and mobile clients.
-
-A new cache button is available in the left-side menu. Once clicked, the most important data of VoucherVault is cached for 48h and a timer is showing the remaining cache validity.
+Additionally, a new cache button is available in the left-side menu. Once clicked, the most important data of VoucherVault is cached for 48h and a timer is showing the remaining cache validity. This enables an offline mode, where cached data is served first. It basically allows you to access your items without an Internet connection.
 
 <img width="938" height="464" alt="image" src="https://github.com/user-attachments/assets/73d32f1a-8113-4114-bddb-1c5e13a5c359" />
 
-Then, if you access VoucherVault and have no access to the backend servers, the data will be pulled from cache if available and still valid. This allows you to access your VoucherVault items even without an internet connection.
-
 <img width="907" height="588" alt="image" src="https://github.com/user-attachments/assets/f2843139-150f-47bb-8c21-63d3f1419f5a" />
 
+> [!WARNING]
+> If a cache is available, VoucherVault will always fetch from cache first. You may want to refresh or purge the local cache in case you add new items. Otherwise, the cache banner will always be shown. Take the cache banner's warning text for granted. You may not see the latest data of your VoucherVault instance.
+
 > [!CAUTION]
-> Data modification or creation of new items is not supported due to complexity.
+> Data modification or creation of new items is not supported due to complexity. Also, the search bar in the inventory view will not work as it is a server-side search.
 
 > [!NOTE]
 > A manual cache trigger was chosen over automatic caching, as caching bypasses authentication. As VoucherVault potentially holds sensitive vouchers, giftcards and other items with monetary value, automatic caching with unlimited validity would have not been a great choice regarding security and privacy. So you will have to cache manually :)
