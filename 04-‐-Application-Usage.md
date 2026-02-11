@@ -6,6 +6,8 @@ Nonetheless, we will handle some key aspects in this wiki.
 
 Since VoucherVault v1.25.0, the web application can be installed as PWA on desktop and mobile clients.
 
+<img width="631" height="267" alt="image" src="https://github.com/user-attachments/assets/a9ec7084-dcf3-4de7-b486-9ed7cd09e937" />
+
 Additionally, a new cache button is available in the left-side menu. Once clicked, the most important data of VoucherVault is cached for 48h and a timer is showing the remaining cache validity. This enables an offline mode, where cached data is served first. It basically allows you to access your items without an Internet connection.
 
 <img width="938" height="464" alt="image" src="https://github.com/user-attachments/assets/73d32f1a-8113-4114-bddb-1c5e13a5c359" />
