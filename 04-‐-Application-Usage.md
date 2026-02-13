@@ -13,6 +13,9 @@ Additionally, a new cache button is available in the left-side menu. Once clicke
 > [!CAUTION]
 > Caching effectively bypasses authentication/authorization. So your item's data is potentially accessible without protection. Please be aware about this and when enabling caching. Also, if your device is shared with other people, be aware that this can lead to unauthenticated access across users. The offline mode cannot differentiate between users and will just provide the cache available (for 48h).
 
+> [!NOTE]
+> A manual cache trigger was chosen over automatic caching, as caching bypasses authentication. As VoucherVault potentially holds sensitive vouchers, giftcards and other items with monetary value, automatic caching with unlimited validity would have not been a great choice regarding security and privacy. So you will have to cache manually and it will expire in 48h per default :)
+
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/0c7ac81e-8e84-49d3-8b31-afb9ef4d4139" /><p>
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/77fdc573-067f-4a9f-afad-b53153476106" />
@@ -22,9 +25,6 @@ Additionally, a new cache button is available in the left-side menu. Once clicke
 
 > [!NOTE]
 > Data modification or creation of new items is not supported due to complexity. Also, the search bar in the inventory view will not work as it is a server-side search.
-
-> [!NOTE]
-> A manual cache trigger was chosen over automatic caching, as caching bypasses authentication. As VoucherVault potentially holds sensitive vouchers, giftcards and other items with monetary value, automatic caching with unlimited validity would have not been a great choice regarding security and privacy. So you will have to cache manually and it will expire in 48h per default :)
 
 # Internationalization
 
