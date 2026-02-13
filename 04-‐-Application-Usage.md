@@ -10,6 +10,9 @@ Since VoucherVault v1.25.0, the web application can be installed as PWA on deskt
 
 Additionally, a new cache button is available in the left-side menu. Once clicked, the most important data of VoucherVault is cached for 48h and a timer is showing the remaining cache validity. This enables an offline mode, where cached data is served first. It basically allows you to access your items without an Internet connection.
 
+> [!CAUTION]
+> Caching effectively bypasses authentication/authorization. So your item's data is potentially accessible without protection. Please be aware about this and when enabling caching. Also, if your device is shared with other people, be aware that this can lead to unauthenticated access across users. The offline mode cannot differentiate between users and will just provide the cache available (for 48h).
+
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/0c7ac81e-8e84-49d3-8b31-afb9ef4d4139" /><p>
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/77fdc573-067f-4a9f-afad-b53153476106" />
@@ -17,7 +20,7 @@ Additionally, a new cache button is available in the left-side menu. Once clicke
 > [!WARNING]
 > If a cache is available, VoucherVault will always fetch from cache first. You may want to refresh or purge the local cache in case you add new items. Otherwise, the cache banner will always be shown. Take the cache banner's warning text for granted. You may not see the latest data of your VoucherVault instance.
 
-> [!CAUTION]
+> [!NOTE]
 > Data modification or creation of new items is not supported due to complexity. Also, the search bar in the inventory view will not work as it is a server-side search.
 
 > [!NOTE]
