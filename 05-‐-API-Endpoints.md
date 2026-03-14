@@ -77,7 +77,10 @@ The JSON API response will look something like this:
       "expiry_date": "2026-01-15",
       "description": "Premium Music",
       "is_used": false,
-      "user__username": "user1"
+      "user__username": "user1",
+      "redeem_code": "123",
+      "code_type": "QR-Code",
+      "pin: "4567"
     },
     {
       "id": "a27d9e3c-1bc1-4269-93f3-1db6aef2f14c",
@@ -90,7 +93,10 @@ The JSON API response will look something like this:
       "expiry_date": "2025-12-01",
       "description": "1-month subscription",
       "is_used": true,
-      "user__username": "user2"
+      "user__username": "user2",
+      "redeem_code": "123",
+      "code_type": "QR-Code",
+      "pin: "4567"
     }
   ]
 }
