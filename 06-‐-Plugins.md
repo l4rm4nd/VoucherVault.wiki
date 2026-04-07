@@ -9,6 +9,38 @@ These will be listed here.
 >
 > Always review the source code and verify the credibility of the authors before installation or use.
 
-# Home Assisstant Plugins
+## Deep Linking / Auto Imports
+
+VoucherVault >= 1.27 supports pre-filling form data by GET parameters. Due to this, one can craft a static import URL to automatically import item data into a VoucherVault instance. Authentication and manual item creation is still required and does not impact security.
+
+The idea was suggested by [Raukze](https://github.com/[Raukze](https://github.com/Raukze)) and outlined in this [Github issue](https://github.com/l4rm4nd/VoucherVault/issues/125).
+
+Finally, the author behind VoucherVault spun up a free Cloudflare Worker instance to implement this kind of deep link redirecting service.
+
+The linker service is available at `https://vouchervault-linker.lrvt.red`.
+
+The following GET parameters are supported by VoucherVault to define an item's data:
+
+| Parameter | Alias | Description | Example |
+|-----------|-------|-------------|---------|
+| `name` | - | Item name | `name=Amazon%20Gift%20Card` |
+| `issuer` | - | Issuer or store name | `issuer=Amazon` |
+| `type` | - | Item type: `giftcard`, `voucher`, `coupon`, `loyaltycard` | `type=giftcard` |
+| `code` | `redeem_code` | Redeem code / barcode value | `code=ABCD-1234-EFGH` |
+| `code_type` | - | Barcode format: `qrcode`, `ean13`, `ean8`, `code128`, `code39`, `upca`, `upce`, `isbn13`, `isbn10`, `issn`, `pdf417`, `datamatrix`, `azteccode`, `interleaved2of5` | `code_type=qrcode` |
+| `pin` | - | PIN code (optional) | `pin=1234` |
+| `value` | - | Numeric value | `value=50.00` |
+| `value_type` | - | Value type: `money`, `percentage`, `multiplier` | `value_type=money` |
+| `issue_date` | - | Issue date (YYYY-MM-DD) | `issue_date=2026-04-07` |
+| `expiry_date` | - | Expiry date (YYYY-MM-DD) | `expiry_date=2027-12-31` |
+| `description` | - | Item description | `description=Birthday%20gift` |
+| `logo` | `logo_slug` | Logo domain for logo.dev | `logo=amazon.com` |
+| `color` | `tile_color` | Tile color (hex, URL encoded) | `color=%234154f1` |
+
+Here is an example import link with fictive giftcard data:
+
+https://vouchervault-linker.lrvt.red/items/create/?name=Amazon%20Gift%20Card&issuer=Amazon&type=giftcard&code=ABCD-1234-EFGH-5678&code_type=qrcode&pin=1234&value=50.00&value_type=money&issue_date=2026-04-07&expiry_date=2027-12-31&description=Birthday%20gift%20from%20grandma&logo=amazon.com&color=%234154f1
+
+## Home Assisstant Plugins
 
 - https://github.com/eladnahum5/ha-vouchervault
