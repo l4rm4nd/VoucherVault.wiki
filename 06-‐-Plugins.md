@@ -15,9 +15,7 @@ VoucherVault >= 1.27 supports pre-filling form data by GET parameters. Due to th
 
 The idea was suggested by [Raukze](https://github.com/[Raukze](https://github.com/Raukze)) and outlined in this [Github issue](https://github.com/l4rm4nd/VoucherVault/issues/125).
 
-Finally, the author behind VoucherVault spun up a free Cloudflare Worker instance to implement this kind of deep link redirecting service.
-
-The linker service is available at `https://vouchervault-linker.lrvt.red`.
+Finally, the author behind VoucherVault spun up a free Cloudflare Worker instance to implement this kind of deep link redirecting service. The linker service is available at `https://vouchervault-linker.lrvt.red`.
 
 The following GET parameters are supported by VoucherVault to define an item's data:
 
@@ -40,6 +38,8 @@ The following GET parameters are supported by VoucherVault to define an item's d
 Here is an example import link with fictive giftcard data:
 
 https://vouchervault-linker.lrvt.red/items/create/?name=Amazon%20Gift%20Card&issuer=Amazon&type=giftcard&code=ABCD-1234-EFGH-5678&code_type=qrcode&pin=1234&value=50.00&value_type=money&issue_date=2026-04-07&expiry_date=2027-12-31&description=Birthday%20gift%20from%20grandma&logo=amazon.com&color=%234154f1
+
+If this URL is opened in a browser, the linker service will ask for your VoucherVault instance URL. Once the URL is provided or previously known, the provided GET parameters will be re-used and the linker service will redirect to your VoucherVault instance if you click the button `Continue & Import`. After proper authentication and authorization is validated by your VoucherVault instance, you will be prompted by the typical item creation view with the pre-filled data.
 
 ## Home Assisstant Plugins
 
