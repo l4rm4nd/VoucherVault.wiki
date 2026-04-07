@@ -15,7 +15,7 @@ VoucherVault >= 1.27 supports pre-filling form data by GET parameters. Due to th
 
 The idea was suggested by [Raukze](https://github.com/[Raukze](https://github.com/Raukze)) and outlined in this [Github issue](https://github.com/l4rm4nd/VoucherVault/issues/125).
 
-Finally, the author behind VoucherVault spun up a free Cloudflare Worker instance to implement this kind of deep link redirecting service. The linker service is available at `https://vouchervault-linker.lrvt.red` and uses URL fragments via `#` character so that sensitive item details are never shared with the worker's backend or logs (alike to Bitwarden's Send feature). The source code can be found within the `/deeplink` directory.
+Finally, the author behind VoucherVault spun up a free Cloudflare Worker instance to implement this kind of deep link redirecting service. The linker service is available at `https://vouchervault-linker.lrvt.red` and uses URL fragments via `#` character so that sensitive item details are never shared with the worker's backend or logs (alike to Bitwarden's Send feature). The source code can be found within the [/deeplink](https://github.com/l4rm4nd/VoucherVault/tree/main/deeplink) directory.
 
 The following URL fragment parameters are supported by VoucherVault to define an item's data:
 
