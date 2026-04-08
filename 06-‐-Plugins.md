@@ -3,7 +3,7 @@ The FOSS community may have developed plugins around VoucherVault.
 These will be listed here.
 
 > [!CAUTION]
-> These plugins are developed and maintained by third parties.
+> These plugins may be developed and maintained by third parties.
 > 
 > Third-party plugins may introduce security risks.
 >
