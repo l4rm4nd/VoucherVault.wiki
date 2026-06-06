@@ -119,9 +119,9 @@ If you want to remove sharing of an item, just inspect the item details and remo
 
 Via the sun icon in the header of the web application, you can toggle between light and dark theme.
 
-The default theme defined is dark.
+The default theme defined is based on your system browser's preferences.
 
-Your selection will create a new item in your browser's local storage to keep track of your theme choice.
+Your theme selection will create a new item in your browser's local storage to keep track of your preferred theme choice. The theme preference is then re-used once you open VoucherVault a second time via the same browser.
 
 # Profile Settings
 
