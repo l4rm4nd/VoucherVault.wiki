@@ -130,10 +130,20 @@ Via the top right profile icon you can access your user-related settings.
 This area allows you to:
 
 - Change your current user password to a new one
-- Adjust display preferences for the inventory/sharing view
+- Adjust display preferences for the inventory/sharing view. Also allows defining the default currency and a fixer.io API key for currency conversions (necessary, if one has items with different currencies and want to have a unified total value displayed at the dashboard area).
 - Configure Apprise URLs for expiry notifications
 - Logout from the VoucherVault application and terminate your user session
 - If you are a superuser, you will also find a link to the admin panel
+
+# Support for Currencies via Fixer.io
+
+VoucherVault supports currencies since v1.28.0.
+
+You have to create a [free account on fixer.io](https://fixer.io/signup/free/monthly) and define the API key at the display preferences `/en/user/edit/preferences`.
+
+Once a fixer.io API key is defined, you benefit from automatic currency conversions and seeing a proper total value of all your items in VoucherVault at the dashboard area.
+
+Note: If you do not define a fixer.io API key, a total value is still calculated and displayed if all items use the same currency.
 
 # Django Admin
 
