@@ -36,6 +36,7 @@ Currently, these languages are supported:
 - English
 - French
 - Italian
+- Spanish
 
 You can toggle between languages in the web application's sidebar.
 
